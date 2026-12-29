@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;--puT:#b892f7;--orT:#ff8a4f;
 --bg:light-dark(#E9ECEF,#16181b);
 --pan:light-dark(#F5F6F8,#212529);
 --top:light-dark(#ffffff,#2a2f34);
@@ -22,7 +22,7 @@
 --in:light-dark(inset 3px 3px 7px rgba(33,37,41,.10),inset 3px 3px 8px rgba(0,0,0,.5));
 --inL:light-dark(inset -3px -3px 7px #fff,inset -2px -2px 6px rgba(255,255,255,.04));
 --h0:light-dark(#dde1e5,#3a4148);--h1:light-dark(#d9c4fa,#3d2670);--h2:light-dark(#b68af5,#5b2fb0);--h3:#8338EC;--h4:light-dark(#4b1d8f,#b68af5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
@@ -38,7 +38,7 @@ button:active{box-shadow:var(--in),var(--inL)}
 .acc{background:var(--or);color:#fff;box-shadow:var(--sh)}
 .ghost{box-shadow:none;background:transparent;color:var(--mut)}
 .sm{min-height:36px;padding:0 12px;font-size:14px}
-a{color:var(--pu)}
+a{color:var(--puT)}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;min-height:100%;max-width:1480px;margin:0 auto}
 .side{padding:28px 18px;display:flex;flex-direction:column;gap:28px;background:var(--top)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;padding-left:8px}
@@ -62,13 +62,13 @@ main{padding:28px clamp(16px,2.4vw,32px);display:flex;flex-direction:column;gap:
 .hero h1{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:6px}
 .hero p{margin:0 0 16px;color:var(--mut)}
 .timer{display:flex;flex-direction:column;gap:12px;background:var(--pan);border-radius:18px;padding:16px;box-shadow:var(--in),var(--inL)}
-.clock{font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--pu)}
-.clock.run{color:var(--or)}
+.clock{font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--puT)}
+.clock.run{color:var(--orT)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row select{flex:1 1 160px;width:auto}
 .seg{display:flex;gap:6px}
 .seg button{min-height:36px;padding:0 12px;font-size:14px}
-.seg button.on{background:var(--puS);color:var(--pu);box-shadow:var(--in),var(--inL)}
+.seg button.on{background:var(--puS);color:var(--puT);box-shadow:var(--in),var(--inL)}
 .art{width:100%;height:auto;max-height:260px}
 .sec{display:flex;flex-direction:column;gap:14px}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -76,7 +76,7 @@ main{padding:28px clamp(16px,2.4vw,32px);display:flex;flex-direction:column;gap:
 .stat{background:var(--top);border-radius:16px;padding:16px 18px;box-shadow:var(--sh),var(--shL)}
 .stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
 .stat span{font-size:14px;color:var(--mut)}
-.stat.hl b{color:var(--or)}
+.stat.hl b{color:var(--orT)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .mk{border-radius:18px;padding:18px 20px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:160px;box-shadow:var(--sh);text-align:left;font-weight:400;align-items:stretch}
 .mk h3{font-size:18px;font-weight:800}
@@ -92,7 +92,7 @@ th{text-align:left;font-size:14px;color:var(--mut);font-weight:700;padding:4px 1
 td{background:var(--top);padding:12px 14px;font-size:15px}
 td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:none}
-.st-belum{background:var(--h0);color:var(--mut)}.st-sedang{background:var(--orS);color:var(--or)}.st-selesai{background:var(--puS);color:var(--pu)}
+.st-belum{background:var(--h0);color:var(--mut)}.st-sedang{background:var(--orS);color:var(--orT)}.st-selesai{background:var(--puS);color:var(--puT)}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);gap:3px;width:max-content}
 .heat i{width:13px;height:13px;border-radius:3px;background:var(--h0)}
@@ -114,14 +114,14 @@ td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12
 .cg span{color:var(--mut);font-size:13px;font-weight:700}
 .cg button{min-height:34px;padding:0;box-shadow:none;background:transparent;font-weight:600;border-radius:10px;position:relative}
 .cg button.o{color:var(--mut);opacity:.5}
-.cg button.has{background:var(--puS);color:var(--pu)}
+.cg button.has{background:var(--puS);color:var(--puT)}
 .cg button.td{background:var(--or);color:#fff}
 .rem{display:flex;flex-direction:column;gap:10px}
 .ri{display:flex;gap:12px;align-items:center;background:var(--pan);border-radius:14px;padding:10px 12px;box-shadow:var(--sh),var(--shL)}
 .ri input{width:22px;height:22px;flex:none;box-shadow:none;accent-color:var(--pu)}
 .ri b{display:block;font-size:15px;line-height:1.3}
 .ri small{color:var(--mut);font-size:13px}
-.ri.late small{color:var(--or);font-weight:700}
+.ri.late small{color:var(--orT);font-weight:700}
 .empty{border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mut);display:flex;flex-direction:column;gap:12px;align-items:center}
 .empty b{color:var(--ink);font-size:17px}
 .mut{color:var(--mut);font-size:14px}
@@ -129,7 +129,7 @@ td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12
 .dh h1{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 .dh .row button{background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
 .fc{min-height:220px;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:700;padding:28px;border-radius:20px;background:var(--top);box-shadow:var(--sh),var(--shL)}
-.fc .a{display:block;margin-top:14px;padding-top:14px;border-top:2px solid var(--line);color:var(--pu);font-size:19px}
+.fc .a{display:block;margin-top:14px;padding-top:14px;border-top:2px solid var(--line);color:var(--puT);font-size:19px}
 .kl{display:flex;flex-direction:column;gap:8px}
 .ki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--top);border-radius:12px;padding:10px 14px}
 .ki span{font-size:15px}.ki span+span{color:var(--mut)}
@@ -140,6 +140,7 @@ label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
 .sw{display:flex;gap:10px}
 .sw label{flex-direction:row;align-items:center;gap:6px;font-weight:600}
 .sw input{width:20px;height:20px;box-shadow:none;accent-color:var(--pu)}
+.pus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.pi{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-left:6px solid var(--pu)}.pi>div{display:flex;flex-direction:column;gap:4px;flex:1 1 200px}.pi small{color:var(--mut)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dk);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:9;display:none;max-width:calc(100vw - 32px)}
 [hidden]{display:none!important}
 .side,.right{position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin}
@@ -172,8 +173,8 @@ nav a.on::before{content:"";position:absolute;left:-18px;top:10px;bottom:10px;wi
 .chip,button{white-space:nowrap}.lnk{white-space:normal}td .mut,td a{white-space:nowrap}.tctl .row button{padding:0 12px}
 .pstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px}
 .pstat div{background:var(--pan);border-radius:14px;padding:10px;box-shadow:var(--in),var(--inL)}
-.pstat b{display:block;font-size:20px;font-weight:800;color:var(--pu)}
-.pstat div+div b{color:var(--or)}
+.pstat b{display:block;font-size:20px;font-weight:800;color:var(--puT)}
+.pstat div+div b{color:var(--orT)}
 .pstat span{font-size:13px;color:var(--mut)}
 .ava{outline:4px solid var(--orS);outline-offset:4px}
 .card,.stat,.ri,.vc{transition:transform .2s}
@@ -185,9 +186,9 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
 .hwrap>div:last-child{flex:1}
 .days{grid-template-rows:repeat(7,1fr);line-height:1;align-items:center}
 .lnk{background:none;box-shadow:none;padding:0;min-height:0;text-align:left;font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-.lnk:hover{color:var(--pu)}
+.lnk:hover{color:var(--puT)}
 .crumb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut)}
-.crumb button{min-height:36px;padding:0 4px;box-shadow:none;background:none;color:var(--pu)}
+.crumb button{min-height:36px;padding:0 4px;box-shadow:none;background:none;color:var(--puT)}
 .mp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
 .isi{font-size:18px;line-height:1.8;max-width:66ch;color:light-dark(#2b3036,#d3d7db);letter-spacing:.005em}
 .isi h3{font-size:22px;margin:30px 0 10px;color:var(--ink);display:flex;align-items:center;gap:10px}
@@ -197,13 +198,13 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
 .isi b{color:var(--ink)}
 .isi ul{margin:0 0 18px;padding-left:22px}
 .isi ul li{margin-bottom:8px}
-.isi ul li::marker{color:var(--or)}
+.isi ul li::marker{color:var(--orT)}
 .isi ol{list-style:none;counter-reset:n;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:10px}
 .isi ol li{counter-increment:n;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;background:var(--pan);border-radius:14px;padding:14px 16px;box-shadow:var(--in),var(--inL)}
 .isi ol li::before{content:counter(n);width:36px;height:36px;border-radius:50%;background:var(--pu);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;line-height:1}
-.isi code{background:var(--puS);color:var(--pu);padding:1px 6px;border-radius:6px;font-size:15px}
+.isi code{background:var(--puS);color:var(--puT);padding:1px 6px;border-radius:6px;font-size:15px}
 .ring{background:var(--orS);border-radius:16px;padding:16px 18px;color:var(--ink)}
-.ring b{color:var(--or)}
+.ring b{color:var(--orT)}
 .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .vc{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--top);box-shadow:var(--sh),var(--shL);text-decoration:none;color:var(--ink)}
 .vc .th{aspect-ratio:16/9;background:#212529;display:grid;place-items:center}
@@ -214,7 +215,7 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
 .vc:hover .th{background:var(--pu2)}
 .toc{position:sticky;top:20px;display:flex;flex-direction:column;gap:6px}
 .toc button{justify-content:flex-start;text-align:left;box-shadow:none;background:transparent;font-weight:600;font-size:14px;min-height:40px;padding:6px 10px;display:flex;gap:8px;align-items:center;line-height:1.3}
-.toc button.on{background:var(--pan);box-shadow:var(--sh),var(--shL);color:var(--pu)}
+.toc button.on{background:var(--pan);box-shadow:var(--sh),var(--shL);color:var(--puT)}
 @media(max-width:980px){.mp{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
 @media(max-width:1280px){.app{grid-template-columns:76px minmax(0,1fr) 280px}.side{padding:28px 10px;align-items:center}.logo{padding:0;font-size:0;gap:0}.help{display:none}nav a{font-size:0;gap:0;justify-content:center;width:52px;padding:12px 0}nav a svg{width:22px;height:22px}.right{padding:28px 16px}}
 @media(max-width:900px){.app{grid-template-columns:76px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}}
@@ -292,6 +293,7 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
   <div id="mlist" class="sec">
    <div class="sh"><h2>Semua mata kuliah</h2><button type="button" class="pri" id="addMk1">Tambah matkul</button></div>
    <div class="grid" id="mgrid"></div>
+   <div id="pus" class="sec"></div>
   </div>
   <div id="mdet" class="sec" hidden></div>
  </section>
@@ -378,6 +380,891 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+// Pustaka materi siap impor. Rangkuman ditulis ulang dari modul kuliah, bukan salinan utuh.
+window.PUSTAKA = [
+{
+  id: "kimk7",
+  nama: "Komunikasi Interpersonal dan Kesehatan Mental",
+  kode: "Semester 7",
+  sks: 2,
+  dosen: "Ir. Dinan Yulianto, S.T., M.Eng.",
+  warna: "ungu",
+  modul: [
+  {
+    id: "w2",
+    judul: "Minggu 2: Self-Awareness & Perception",
+    ring: "Kesadaran diri adalah kemampuan memetakan dunia batin sendiri (internal) dan memahami bagaimana orang lain melihat kita (eksternal). Alat utamanya: 7 pilar Tasha Eurich dan Johari Window.",
+    isi: `## Ulasan minggu lalu: komunikasi interpersonal
+Komunikasi interpersonal adalah pertukaran informasi, ide, perasaan, dan makna antara dua orang atau kelompok kecil, dengan umpan balik yang langsung. Yang dinilai bukan cuma **apa** yang dikatakan, tetapi juga **bagaimana** (nada, ekspresi, gestur) dan **konteksnya**.
+- Ciri: diadik atau kelompok kecil, umpan balik langsung, transaksional (semua pihak sekaligus pengirim dan penerima), dan berfokus pada relasi.
+- Unsur: komunikator, pesan (verbal dan nonverbal), saluran, umpan balik, gangguan (noise), dan konteks.
+- Jenis noise: **fisik** (bising, sinyal buruk), **psikologis** (prasangka, emosi kuat), **fisiologis** (lelah, gangguan pendengaran), **semantik** (istilah atau bahasa yang tidak dipahami).
+- Fungsi: informasi dan belajar, identitas dan kesadaran diri (looking-glass self), relasi, serta memengaruhi secara etis.
+
+## Konsep kesadaran diri
+- **Internal self-awareness**: seberapa jelas kamu memahami nilai, emosi, aspirasi, pemicu emosi, kekuatan, dan kelemahanmu. Pertanyaannya: "Seberapa jelas aku memahami diriku?"
+- **External self-awareness**: seberapa akurat kamu tahu cara orang lain menilai dan merasakan dampak perilakumu. Pertanyaannya: "Bagaimana orang lain melihatku?"
+- Kesadaran diri bersifat metakognitif, yaitu kemampuan mengamati pikiran sendiri.
+
+## Kerangka 5W + 1H
+- **What**: kapasitas psikologis untuk mengamati dan memahami pikiran sendiri.
+- **Why**: membuat komunikasi responsif (bukan reaktif), mengurangi bias seperti fundamental attribution error dan self-serving bias, dan memperkecil blind spot.
+- **Who**: diri sendiri sebagai subjek, dan lingkungan sosial yang merasakan dampaknya.
+- **Where**: di dalam pikiran (saat memproses stres atau mengambil keputusan) dan dalam interaksi (memberi feedback, memimpin rapat, mengelola konflik).
+- **When**: di jeda antara pemicu dan respons, saat menerima kritik, dan saat refleksi di akhir hari.
+- **How**: ganti pertanyaan "kenapa" menjadi "apa", cari feedback aktif, dan biasakan journaling serta mindfulness.
+
+## Tujuh pilar internal self-awareness (Tasha Eurich)
+1. **Values**: prinsip moral yang memandu keputusan.
+2. **Passions**: hal yang memberi energi dan motivasi.
+3. **Aspirations**: hal yang ingin dicapai dalam jangka panjang.
+4. **Fit**: lingkungan, budaya, dan relasi yang cocok dengan diri.
+5. **Patterns**: kebiasaan berpikir dan merespons yang berulang.
+6. **Reactions**: pemicu emosi dan cara emosi muncul di tubuh dan ucapan.
+7. **Impact**: pengaruh perilaku dan emosi kita terhadap orang lain.
+
+## Langkah melatih kesadaran diri
+1. Saat merasa tidak nyaman, ganti "Kenapa aku selalu gagal?" menjadi "Apa yang tadi membuatku tidak nyaman?" dan "Apa langkah konkret berikutnya?"
+2. Ambil **jeda emosional** sebelum membalas: kenali dulu emosi yang sebenarnya sedang kamu rasakan.
+3. Tulis **jurnal** harian: kejadian, emosi yang muncul, dan keputusan yang kamu ambil.
+4. Setelah beberapa minggu, baca ulang jurnalmu dan cari pola yang berulang.
+5. Minta feedback jujur dari orang yang kamu percaya (perception check), lalu bandingkan dengan penilaianmu sendiri.
+
+## Johari Window (Joseph Luft & Harry Ingham, 1955)
+Dua sumbu: diketahui atau tidak oleh diri sendiri, dan diketahui atau tidak oleh orang lain.
+- **Open area (arena)**: diketahui diri dan orang lain, misalnya nama, peran, kebiasaan umum. Makin luas area ini, makin tinggi kepercayaan.
+- **Blind spot**: orang lain tahu tapi kita tidak, misalnya nada bicara yang terdengar mengintimidasi atau kebiasaan memotong pembicaraan. Dikurangi dengan **meminta feedback**.
+- **Hidden area (façade)**: kita tahu tapi orang lain tidak, misalnya rasa cemas atau rahasia pribadi. Dikurangi dengan **self-disclosure** yang tepat kepada orang yang dipercaya.
+- **Unknown area**: tidak diketahui siapa pun, misalnya bakat terpendam atau reaksi saat darurat. Dijelajahi lewat pengalaman baru dan refleksi.
+
+## Langkah mengerjakan soal Johari Window
+1. Baca profil tokohnya, lalu tandai setiap fakta: siapa yang tahu, dia sendiri atau orang lain?
+2. Fakta yang diketahui semua orang (misalnya skill coding, rekam jejak kerja) masuk **Open area**.
+3. Perilaku yang dilihat tim tapi tidak disadari tokoh masuk **Blind spot**.
+4. Perasaan atau pengalaman yang dia simpan sendiri (misalnya cemas di peran baru, trauma kerja sebelumnya, hobi melukis) masuk **Hidden area**.
+5. Potensi yang belum teruji masuk **Unknown area**.
+6. Tutup dengan saran: feedback untuk mengecilkan blind spot, self-disclosure untuk mengecilkan hidden area, sehingga open area membesar.
+
+## Contoh kasus
+Habibie baru dipromosikan menjadi Team Lead. Kemampuan teknis dan rekam jejaknya diketahui semua orang (open area). Rasa tidak percaya dirinya sebagai pemimpin hanya dia yang tahu (hidden area). Kalau timnya merasa dia terlalu perfeksionis tapi dia tidak menyadarinya, itu blind spot.`,
+    kartu: [
+      ["Beda internal dan external self-awareness?", "Internal: seberapa jelas kita memahami nilai, emosi, dan pola diri. External: seberapa akurat kita tahu cara orang lain menilai dan merasakan dampak kita."],
+      ["Empat jenis noise dalam komunikasi?", "Fisik, psikologis, fisiologis, dan semantik."],
+      ["Sebutkan 7 pilar internal self-awareness (Tasha Eurich).", "Values, passions, aspirations, fit, patterns, reactions, impact."],
+      ["Kenapa pertanyaan 'apa' lebih baik daripada 'kenapa' saat introspeksi?", "Pertanyaan 'kenapa' memancing rasionalisasi bias dan sikap defensif. Pertanyaan 'apa' lebih objektif dan mengarah ke tindakan."],
+      ["Empat kuadran Johari Window?", "Open area (arena), blind spot, hidden area (façade), dan unknown area."],
+      ["Cara mengecilkan blind spot?", "Aktif meminta feedback yang jujur dan konstruktif dari orang lain."],
+      ["Cara mengecilkan hidden area?", "Self-disclosure yang tepat kepada orang yang dapat dipercaya."],
+      ["Apa itu fundamental attribution error?", "Kecenderungan menjelaskan perilaku orang lain dari karakternya dan mengabaikan faktor situasi."]
+    ]
+  },
+  {
+    id: "w3",
+    judul: "Minggu 3: Basic Concepts of Mental Health",
+    ring: "Kesehatan mental bukan sekadar tidak sakit. Materinya: 6 dimensi psychological well-being (Ryff), kontinum kesehatan mental, jenis stres dan coping, dukungan sosial, validasi emosi, dan komunikasi asertif.",
+    isi: `## Psychological well-being (PWB)
+PWB adalah kondisi ketika seseorang bukan hanya bebas dari gangguan mental, tetapi juga memandang dirinya secara positif, berkembang optimal, punya relasi bermakna, dan merasa hidupnya punya tujuan.
+
+## Enam dimensi PWB (Carol Ryff)
+1. **Self-acceptance**: menerima kelebihan, kekurangan, dan masa lalu dengan welas asih.
+2. **Positive relations with others**: relasi yang hangat, saling percaya, dan empatik, dengan prinsip memberi dan menerima.
+3. **Autonomy**: mandiri dan tahan terhadap tekanan sosial, memutuskan berdasarkan nilai sendiri.
+4. **Environmental mastery**: mampu mengelola dan menyesuaikan lingkungan sesuai kebutuhan.
+5. **Purpose in life**: merasa hidup punya arah dan makna.
+6. **Personal growth**: terus berkembang dan terbuka pada pengalaman baru.
+
+Manfaat PWB tinggi: lebih tahan stres, kesehatan fisik lebih baik, relasi lebih sehat, serta lebih produktif dan kreatif.
+
+## Cara meningkatkan PWB
+- Latih **self-compassion**: maafkan kesalahan lama dan kurangi kritik batin yang berlebihan.
+- Rawat hubungan sosial yang saling mendukung dan memvalidasi.
+- Tetapkan **batas** dan kenali nilaimu, dengan komunikasi asertif.
+- Temukan makna kecil dalam rutinitas harian.
+
+## Kesehatan mental menurut WHO
+Kondisi sejahtera ketika seseorang menyadari potensinya, mampu menghadapi stres yang wajar, bekerja produktif, dan berkontribusi bagi komunitasnya.
+
+## Kontinum kesehatan mental
+1. **Healthy**: emosi naik-turun wajar, konsentrasi baik, tidur teratur.
+2. **Reacting**: stres ringan atau cemas sementara karena pemicu tertentu.
+3. **Injured**: stres berat dan lama, fungsi harian menurun (burnout, menarik diri).
+4. **Ill**: memenuhi kriteria klinis gangguan mental dan perlu bantuan psikolog atau psikiater.
+
+## Stres dan coping
+- **Eustress**: stres positif yang memacu motivasi dan fokus, misalnya menyiapkan presentasi penting.
+- **Distress**: stres negatif. Bisa **akut** (singkat, misalnya hampir kecelakaan) atau **kronis** (menumpuk lama tanpa pemulihan).
+- **Problem-focused coping**: menyelesaikan sumber masalah, misalnya merevisi anggaran atau menegosiasikan beban kerja.
+- **Emotion-focused coping**: mengelola emosi untuk situasi yang tidak bisa diubah, misalnya relaksasi atau mencari dukungan emosional.
+
+## Empat bentuk dukungan sosial
+- **Emosional**: empati dan perhatian, misalnya mendengarkan tanpa menghakimi.
+- **Instrumental**: bantuan praktis atau materi, misalnya mengantar ke rumah sakit.
+- **Informasional**: saran dan informasi, misalnya merekomendasikan psikolog.
+- **Companionship**: rasa memiliki lewat kegiatan bersama, misalnya jalan atau olahraga bareng.
+
+## Enam tingkat validasi emosi
+Validasi berarti mengakui perasaan orang lain sebagai wajar, **tanpa harus setuju** dengan tindakannya.
+1. **Hadir penuh**: dengarkan tanpa main HP.
+2. **Refleksi**: ulangi inti ceritanya. "Jadi kamu kewalahan karena deadline-nya barengan?"
+3. **Mengenali emosi yang tak terucap**: "Kelihatannya kamu kecewa banget, ya?"
+4. **Memahami lewat riwayat**: "Wajar kamu cemas, pengalaman gagal sebelumnya bikin ini terasa lebih menakutkan."
+5. **Menormalkan**: "Siapa pun bisa marah di situasi seperti ini."
+6. **Kesetaraan dan ketulusan**: perlakukan dia sebagai sesama manusia yang setara.
+
+## Langkah mendukung teman yang sedang terpuruk
+1. **Dengarkan, jangan langsung memperbaiki.** Kamu bukan terapisnya.
+2. Jangan membandingkan penderitaannya dengan orang lain.
+3. Ganti kalimat yang menginvalidasi ("Kamu harusnya bersyukur") dengan yang memvalidasi ("Makasih sudah cerita, pasti berat banget ya").
+4. Nyaman dengan diam. Jangan buru-buru mengisi jeda dengan cerita atau nasihat.
+5. Tanyakan dulu sebelum menyentuh: "Boleh aku peluk?"
+6. Kalau kondisinya berlanjut, sarankan bantuan profesional dengan **I-message**: sampaikan pengamatan tanpa menghakimi, ungkapkan kepedulian, lalu tawarkan dukungan (misalnya menemani ke psikolog).
+7. Jaga rahasianya, **kecuali** ada risiko serius seperti niat bunuh diri atau melukai diri.
+8. Jaga dirimu juga dari secondary burnout: batasi waktu dan energi tanpa rasa bersalah.
+
+## Komunikasi asertif
+Menyampaikan pikiran, perasaan, kebutuhan, dan batas secara jujur dan jelas sambil tetap menghormati orang lain. Posisinya di antara **pasif** (memendam kebutuhan sendiri) dan **agresif** (mengabaikan hak orang lain).
+- **I-statement**: "Aku merasa kewalahan saat dapat tugas tambahan di luar jam kerja, karena aku butuh waktu istirahat."
+- **Broken record**: ulangi batasanmu dengan tenang dan konsisten saat terus ditekan.
+- **Fogging**: akui bagian kritik yang memang benar tanpa menerima seluruh penghakimannya.
+- **Menolak dengan sopan**: ucapkan terima kasih, nyatakan batasan tanpa berpanjang-panjang menjelaskan, lalu tawarkan alternatif bila memungkinkan.`,
+    kartu: [
+      ["Enam dimensi psychological well-being menurut Carol Ryff?", "Self-acceptance, positive relations, autonomy, environmental mastery, purpose in life, personal growth."],
+      ["Empat titik kontinum kesehatan mental?", "Healthy, reacting, injured, ill."],
+      ["Beda eustress dan distress?", "Eustress: stres positif yang memacu motivasi. Distress: stres negatif yang berlebihan atau berkepanjangan (akut atau kronis)."],
+      ["Problem-focused vs emotion-focused coping?", "Problem-focused menyelesaikan sumber masalah. Emotion-focused mengelola respons emosi pada situasi yang tidak bisa diubah."],
+      ["Empat bentuk dukungan sosial?", "Emosional, instrumental, informasional, dan companionship."],
+      ["Apa itu validasi emosi?", "Mengakui perasaan orang lain sebagai wajar dan bisa dipahami, tanpa harus menyetujui tindakannya."],
+      ["Contoh kalimat yang menginvalidasi emosi?", "\"Kamu terlalu sensitif\", \"Harusnya kamu lebih bersyukur\", \"Jangan lebay\"."],
+      ["Kapan kerahasiaan cerita teman boleh dibuka?", "Saat ada risiko bahaya serius dan segera, misalnya niat bunuh diri atau melukai diri."],
+      ["Teknik broken record itu apa?", "Mengulang batasan atau penolakan dengan tenang dan konsisten saat terus ditekan."],
+      ["Teknik fogging itu apa?", "Mengakui bagian kritik yang faktual tanpa menerima seluruh penghakiman atau manipulasinya."]
+    ]
+  },
+  {
+    id: "w4",
+    judul: "Minggu 4: Toxic/Unhealthy Communication Patterns",
+    ring: "Empat gaya komunikasi: pasif, agresif, pasif-agresif, dan asertif. Pola yang tidak sehat diperparah oleh distorsi kognitif, sedangkan regulasi emosi, batas pribadi, dan mendengarkan aktif membantu memperbaikinya.",
+    isi: `## Kenapa materi ini penting
+Komunikasi adalah proses psikologis yang melibatkan emosi, kebutuhan, persepsi, dan batas pribadi. Di kampus, pola komunikasi yang tidak sehat bisa memicu konflik kelompok, cemas saat diskusi, dan turunnya rasa percaya diri.
+
+## Empat elemen untuk menganalisis komunikasi
+- **Isi pesan**: apa yang disampaikan?
+- **Cara penyampaian**: bagaimana disampaikan?
+- **Konteks relasi**: siapa berbicara kepada siapa, dalam situasi apa?
+- **Dampak dan tindak lanjut**: apa yang terjadi setelah pesan diterima?
+
+Ingat: **niat tidak selalu sama dengan dampak.** Bercanda bisa tetap menyakiti, dan merasa tersinggung belum tentu berarti pihak lain sengaja menyerang. Nilailah dari perilaku, konteks, dampak, dan pola yang berulang.
+
+## Bedakan tiga hal ini
+1. **Emosi**: marah, sedih, takut, kecewa. Wajar dan sementara.
+2. **Distres psikologis**: tekanan menetap yang mengganggu fungsi harian.
+3. **Gangguan mental**: kondisi yang perlu asesmen klinis profesional.
+
+## Faktor yang membuat mahasiswa rentan konflik
+- Tekanan akademik (deadline, ujian) membuat orang mudah tersulut.
+- Saling bergantung dalam tugas kelompok memicu konflik soal keadilan.
+- Perbedaan kepribadian membuat yang pendiam tidak didengar.
+- Chat singkat tanpa nada dan ekspresi gampang disalahartikan.
+- Relasi kuasa (senior-junior, ketua-anggota) membuat sulit menolak.
+- Perbedaan nilai dan budaya memunculkan asumsi negatif.
+
+## Empat gaya komunikasi
+- **Pasif**: memendam kebutuhan sendiri. "Terserah kalian aja." Dampaknya burnout dan rasa kesal yang menumpuk. Catatan: diam tidak selalu pasif, kadang itu pilihan bijak saat situasi tidak aman.
+- **Agresif**: mengejar keinginan sendiri dengan melanggar hak atau martabat orang lain. "Kalau nggak ikut caraku, nggak usah ikut presentasi!" Dampaknya rasa takut dan hilangnya kepercayaan. Catatan: tegas atau berstandar tinggi tidak otomatis agresif.
+- **Pasif-agresif**: tidak puas tapi disampaikan secara tidak langsung, lewat sindiran, menunda kerja diam-diam, atau silent treatment. Dampaknya bingung dan saling curiga.
+- **Asertif**: menyampaikan kebutuhan dengan jelas, jujur, dan hormat. "Aku nggak nyaman pegang seluruh presentasi. Yuk bagi tugas sesuai jadwal dan kekuatan masing-masing."
+
+## Tabel perbandingan singkat
+- Kebutuhan pribadi: pasif memendam, agresif memaksakan, pasif-agresif tidak dinyatakan, asertif dinyatakan jelas.
+- Cara menghadapi konflik: pasif menghindar, agresif menyerang, pasif-agresif menyindir atau menghambat, asertif berdiskusi dan bernegosiasi.
+- Kejelasan pesan: rendah, jelas tapi bermusuhan, ambigu, jelas dan spesifik.
+
+Satu orang bisa memakai gaya yang berbeda di situasi berbeda. Jadi yang dipelajari adalah **perilaku yang bisa diubah**, bukan label permanen.
+
+## Konsep psikologis pendukung
+- **Regulasi emosi**: bukan menghilangkan marah, tetapi mengatur cara mengekspresikannya. Bandingkan "Kamu selalu bikin masalah!" dengan "Aku kesal karena tugas yang disepakati belum selesai dan aku nggak dapat kabar."
+- **Distorsi kognitif** yang memperbesar konflik: **mind reading** (merasa tahu niat orang), **overgeneralization** (satu salah dianggap selalu salah), **personalization** (merasa semua ditujukan padamu), dan **all-or-nothing thinking** (benar total atau salah total).
+- **Batas pribadi**: batas soal apa yang bisa kamu terima dan tindakan yang akan kamu ambil bila dilanggar. Batas bukan alat mengontrol orang lain.
+- **Empati dan mendengarkan aktif**: perhatikan isi pesan, klarifikasi dengan bertanya, lalu rangkum sebelum merespons.
+
+## Langkah merespons situasi yang memancing emosi
+1. Berhenti sejenak sebelum membalas.
+2. Pisahkan **fakta** ("Pesanku belum dibalas 6 jam") dari **tafsiran** ("Dia sengaja mengabaikanku").
+3. Cari tafsiran alternatif ("Mungkin dia sedang kuliah atau praktikum").
+4. Kenali emosimu dan kebutuhan di baliknya.
+5. Sampaikan secara asertif: fakta, perasaan, kebutuhan, lalu permintaan yang konkret.
+6. Kalau perlu, tegaskan batas: "Aku mau membahas revisinya, tapi kalau obrolannya jadi menghina lagi, aku akan menghentikan diskusi dan melanjutkannya bersama dosen wali."`,
+    kartu: [
+      ["Empat gaya komunikasi?", "Pasif, agresif, pasif-agresif, asertif."],
+      ["Ciri utama komunikasi pasif-agresif?", "Ketidakpuasan disampaikan secara tidak langsung: sindiran, menunda kerja diam-diam, setuju palsu, atau silent treatment."],
+      ["Apakah diam selalu termasuk komunikasi pasif?", "Tidak. Diam bisa jadi pilihan bijak saat situasi tidak aman, butuh waktu berpikir, atau tidak mau terpancing provokasi."],
+      ["Empat elemen untuk menganalisis komunikasi?", "Isi pesan, cara penyampaian, konteks relasi, serta dampak dan tindak lanjut."],
+      ["Apa itu mind reading?", "Distorsi kognitif berupa merasa tahu niat orang lain tanpa bukti yang cukup."],
+      ["Apa itu overgeneralization?", "Menganggap satu kesalahan sebagai bukti bahwa seseorang selalu gagal."],
+      ["Regulasi emosi berarti menghilangkan marah?", "Tidak. Regulasi emosi mengatur cara marah diekspresikan supaya sesuai tujuan dan nilai."],
+      ["Tiga langkah mendengarkan aktif?", "Perhatikan isi pesan, klarifikasi dengan bertanya, lalu rangkum inti pesan sebelum merespons."],
+      ["Bedakan emosi, distres psikologis, dan gangguan mental.", "Emosi itu reaksi wajar dan sementara. Distres adalah tekanan menetap yang mengganggu fungsi. Gangguan mental butuh asesmen klinis."]
+    ]
+  },
+  {
+    id: "w5",
+    judul: "Minggu 5: A Caring, Open, and Professional Attitude",
+    ring: "Sikap peduli, terbuka, dan profesional dibangun lewat mendengarkan aktif, empati (bukan sekadar simpati), batas peran, kerahasiaan, serta etika komunikasi dari sudut psikologi dan Islam (qaulan).",
+    isi: `## Hearing vs listening
+**Hearing** hanya proses biologis menangkap suara. **Listening** adalah proses kognitif dan emosional untuk memahami pesan dan emosi di balik kata-kata.
+
+## Passive listening vs active listening
+- **Pasif**: mendengar tapi tidak memproses. Minim kontak mata, sibuk dengan HP, jarang bertanya. Lawan bicara merasa tidak dihargai.
+- **Aktif**: perhatian penuh, menghubungkan kata dengan emosi dan kebutuhan, lalu memberi umpan balik. Hasilnya rasa aman psikologis dan kepercayaan.
+
+## Teknik mendengarkan aktif
+1. **Hadir penuh**: kontak mata lembut, mengangguk, nada suara yang mendukung.
+2. **Parafrase**: "Jadi yang bikin kamu kewalahan itu tugas yang menumpuk minggu ini?"
+3. **Pertanyaan terbuka**: "Gimana perasaanmu setelah kejadian itu?"
+4. **Refleksi perasaan**: "Kayaknya kamu kecewa banget sama keputusan itu."
+
+## Simpati vs empati
+- **Simpati** (feeling for): merasa kasihan dari luar, tetap berjarak. Cenderung buru-buru menghibur, membandingkan, atau memberi positivitas prematur (**toxic positivity**). Contoh: "Kasihan ya, tapi untung kamu masih punya kerjaan lain." Penerimanya bisa merasa dikasihani dan tidak dipahami.
+- **Empati** (feeling with): membayangkan diri di posisinya tanpa kehilangan identitas sendiri. Ada dua komponen: **kognitif** (memahami cara berpikirnya) dan **afektif** (ikut merasakan emosinya). Contoh: "Aku bisa ngerti betapa kecewanya kamu, apalagi setelah usaha sebesar itu."
+
+## Batas peran (role boundaries)
+Batas psikologis, etis, dan fungsional tentang tanggung jawab dan keterlibatan emosionalmu.
+- **Fungsional**: kamu teman atau rekan, bukan psikolog. Jangan mendiagnosis.
+- **Emosional**: berempati tanpa ikut tenggelam dalam emosi negatifnya (emotional contagion).
+- **Otonomi**: hormati haknya memutuskan sendiri. Jangan jadi "penyelamat" yang mengambil alih.
+
+Dua bentuk pelanggaran:
+- **Over-involvement (enmeshment)**: terlalu larut sampai ikut cemas, susah tidur, atau mengalami compassion fatigue, lalu mengambil alih keputusannya.
+- **Under-involvement (detachment)**: cuek dan kaku padahal peranmu menuntut dukungan.
+
+## Kerahasiaan (confidentiality)
+Komitmen etis untuk tidak membuka cerita atau identitas orang tanpa izinnya. Ini fondasi rasa aman dan kepercayaan.
+
+Bentuk pelanggaran:
+- **Gosip**: menceritakan ulang ke orang lain.
+- **Micro-disclosure**: tidak menyebut nama, tapi detailnya membuat orang mudah menebak.
+- **Emotional dumping**: memakai cerita orang sebagai bahan obrolan.
+- **Pelanggaran digital**: menyebarkan screenshot chat atau rekaman suara tanpa izin.
+
+Pengecualian etis: ancaman terhadap nyawa sendiri (niat bunuh diri), ancaman serius terhadap orang lain, atau kekerasan terhadap kelompok rentan. Itu pun hanya dibuka kepada pihak berwenang (psikolog, psikiater, tim darurat, keluarga inti) dan **sebatas yang diperlukan**.
+
+## Etika komunikasi: sudut psikologi
+- **Tidak menghakimi**: jangan buru-buru memberi label atau penilaian moral.
+- **Jaga rasa aman psikologis**: tanpa ancaman, gaslighting, atau guilt tripping.
+- **Kongruensi verbal dan nonverbal**: nada dan ekspresi sejalan dengan pesan empati.
+- **Hormati otonomi dan kesiapan**: jangan memaksa orang bercerita, hindari nasihat yang tidak diminta.
+
+## Etika komunikasi: sudut Islam (qaulan)
+- **Qaulan sadida**: benar dan jujur, tanpa manipulasi.
+- **Qaulan ma'rufa**: baik, sopan, dan menenangkan.
+- **Qaulan karima**: mulia dan hormat, terutama kepada orang tua dan yang lebih tua.
+- **Qaulan layyina**: lemah lembut, tidak membentak, bahkan saat berbeda pendapat.
+- **Qaulan baligha**: jelas, tepat sasaran, dan mudah dipahami.
+- Hindari **ghibah** (menggunjing), **namimah** (adu domba), **fitnah**, dan mengejek atau memanggil dengan julukan buruk.
+
+## Langkah saat teman curhat
+1. Simpan HP, hadir penuh.
+2. Dengarkan sampai selesai tanpa menyela atau langsung memberi solusi.
+3. Parafrase dan refleksikan perasaannya untuk memastikan kamu paham.
+4. Respons dengan empati, bukan simpati atau toxic positivity.
+5. Tanyakan apa yang dia butuhkan: didengar, ditemani, atau dibantu mencari solusi.
+6. Ingat batas peranmu. Sarankan bantuan profesional bila perlu.
+7. Jaga ceritanya tetap rahasia, kecuali ada risiko keselamatan.`,
+    kartu: [
+      ["Beda hearing dan listening?", "Hearing: proses biologis menangkap suara. Listening: proses kognitif dan emosional memahami pesan dan emosi di baliknya."],
+      ["Empat teknik mendengarkan aktif?", "Hadir penuh, parafrase, pertanyaan terbuka, refleksi perasaan."],
+      ["Simpati vs empati?", "Simpati merasa kasihan dari luar dan berjarak (feeling for). Empati memahami dan ikut merasakan dari sudut pandangnya (feeling with)."],
+      ["Dua komponen empati?", "Empati kognitif (perspective-taking) dan empati afektif (resonansi emosi)."],
+      ["Apa itu toxic positivity?", "Memaksakan pandangan positif terlalu cepat sehingga perasaan sulit orang lain diabaikan."],
+      ["Tiga pilar batas peran?", "Fungsional, emosional, dan otonomi."],
+      ["Over-involvement vs under-involvement?", "Over: terlalu larut sampai mengambil alih masalah orang (enmeshment). Under: cuek atau kaku saat peran menuntut dukungan (detachment)."],
+      ["Apa itu micro-disclosure?", "Membuka masalah orang tanpa menyebut nama, tapi detailnya membuat identitasnya mudah ditebak."],
+      ["Lima prinsip qaulan dalam Islam?", "Sadida (jujur), ma'rufa (baik), karima (mulia), layyina (lembut), baligha (jelas dan tepat sasaran)."],
+      ["Ghibah, namimah, dan fitnah artinya?", "Ghibah: menggunjing. Namimah: adu domba. Fitnah: menuduh atau mencemarkan nama baik secara tidak benar."]
+    ]
+  },
+  {
+    id: "w6",
+    judul: "Minggu 6: Konflik Interpersonal",
+    ring: "Konflik dibahas lewat empat aspek: sumber konflik (8 jenis), gaya konflik (5 gaya Thomas–Kilmann), eskalasi (9 tahap Glasl), dan de-eskalasi.",
+    isi: `## Konsep dasar
+Konflik interpersonal adalah ketidaksesuaian penting antara dua orang atau lebih soal tujuan, kepentingan, kebutuhan, nilai, persepsi, atau cara bertindak, sehingga relasinya menegang. **Konflik tidak selalu buruk.** Kalau dikelola dengan baik, konflik bisa menjadi sumber belajar dan perbaikan.
+
+Contoh: Andi ingin materi selesai tiga hari sebelum presentasi, sedangkan Bima merasa sehari sebelumnya cukup. Awalnya hanya beda cara mengatur waktu, tetapi berubah personal ketika ditafsirkan sebagai masalah karakter ("tidak bertanggung jawab" versus "terlalu mengatur").
+
+## Delapan sumber konflik
+- **Perbedaan tujuan dan kepentingan**: ketua ingin pembicara terkenal, bendahara ingin hemat. Keduanya masuk akal, hanya mengoptimalkan hal yang berbeda.
+- **Kelangkaan sumber daya**: dua kelompok butuh ruang diskusi yang sama di jam yang sama.
+- **Perbedaan nilai dan standar**: soal integritas akademik dan sitasi. Paling sulit karena terasa sebagai urusan benar-salah. Rujuk ke standar bersama.
+- **Perbedaan persepsi dan atribusi**: pesan dibaca tapi tidak dibalas lalu dianggap sengaja mengabaikan (fundamental attribution error).
+- **Komunikasi yang buruk**: "Tolong rapikan bagianmu" itu ambigu. Lebih baik "Tambahkan tiga jurnal dan perbaiki sitasi sebelum Kamis pukul 18.00."
+- **Peran tidak jelas**: dua orang sama-sama mengira yang lain yang menghubungi pembicara.
+- **Ketidakadilan yang dirasakan**: menyangkut keadilan hasil, proses, dan interpersonal.
+- **Emosi dan kebutuhan psikologis**: kebutuhan untuk dihargai, misalnya usulan langsung dipotong saat rapat.
+
+## Lima gaya konflik (Thomas–Kilmann)
+Dua dimensinya adalah **asertivitas** (mementingkan kepentingan sendiri) dan **kooperativitas** (mementingkan kepentingan orang lain).
+- **Competing (bersaing)**: asertif tinggi, kooperatif rendah. Tepat untuk keputusan mendesak, risiko serius, atau menegakkan aturan (misalnya anti-plagiarisme). Kalau terlalu sering, hubungan bisa rusak.
+- **Accommodating (mengalah)**: asertif rendah, kooperatif tinggi. Tepat bila persoalannya kecil bagimu, hubungan lebih penting, atau kamu sadar keliru. Kalau terlalu sering, kamu bisa frustrasi dan merasa dimanfaatkan.
+- **Avoiding (menghindar)**: keduanya rendah. Tepat saat emosi terlalu tinggi, informasi belum cukup, atau demi keselamatan. Jeda sehat disertai rencana untuk membahasnya kembali.
+- **Compromising (kompromi)**: keduanya sedang. Tepat saat waktu terbatas dan kekuatan seimbang. Risikonya solusi setengah memuaskan atau pembagian yang tidak adil.
+- **Collaborating (kolaborasi)**: keduanya tinggi. Tepat untuk persoalan penting, relasi jangka panjang, dan masalah kompleks. Butuh waktu dan kemauan kedua pihak.
+
+**Tidak ada gaya yang selalu terbaik.** Pilihan bergantung pada urgensi, pentingnya persoalan, kualitas relasi, dan relasi kuasa.
+
+## Eskalasi: siklus aksi dan reaksi
+Pemicu, lalu tafsiran negatif, lalu respons menyerang, lalu reaksi defensif, lalu konflik membesar. Masalah awal (misalnya terlambat kirim materi) berubah menjadi soal harga diri dan kepercayaan.
+
+## Sembilan tahap eskalasi (Friedrich Glasl)
+Fase 1, **menang-menang** (masih bisa diselesaikan bersama):
+1. Pengerasan posisi (hardening).
+2. Perdebatan dan polemik.
+3. Tindakan menggantikan kata-kata.
+
+Fase 2, **menang-kalah** (makin personal, pihak lain dianggap lawan):
+4. Citra negatif dan pembentukan koalisi.
+5. Kehilangan muka (mempermalukan di depan umum).
+6. Strategi ancaman.
+
+Fase 3, **kalah-kalah** (merusak lawan lebih penting daripada solusi):
+7. Serangan terbatas yang merugikan.
+8. Penghancuran pihak lawan (fragmentation).
+9. Kehancuran bersama (together into the abyss).
+
+Model ini adalah **alat diagnosis**, bukan ramalan. Konflik bisa berhenti, mereda, atau melompat tahap.
+
+## Mekanisme yang memperbesar konflik
+Personalisasi masalah, generalisasi ("kamu selalu..."), pembalasan, bias konfirmasi, pembentukan kubu, emosi yang tidak terkelola, dan ketimpangan kekuasaan.
+
+## Langkah de-eskalasi
+1. **Tenangkan situasi dulu**: nada tenang, jangan menunjuk-nunjuk, beri jeda, dan sepakati kapan dilanjutkan. "Kayaknya kita sama-sama kesal. Gimana kalau lanjut besok sore?"
+2. **Dengarkan secara aktif**: jangan menyela, parafrasekan, dan validasi emosinya (validasi bukan berarti setuju).
+3. **Sampaikan secara asertif** dengan pola **Fakta, Dampak, Kebutuhan, Permintaan**.
+4. **Pisahkan posisi dari kepentingan**: posisi adalah apa yang diminta, kepentingan adalah alasan di baliknya. Luring versus daring bisa bertemu di format hibrida.
+5. **Buat kesepakatan yang spesifik**, bukan janji umum seperti "saling menghargai".
+6. **Libatkan pihak ketiga** bila perlu: fasilitasi, mediasi, atau keputusan formal. Kalau ada kekerasan atau ancaman, utamakan perlindungan dan prosedur resmi, jangan paksa korban berhadapan dengan pelaku.
+
+## Contoh kalimat Fakta–Dampak–Kebutuhan–Permintaan
+"Dua kali terakhir bagian laporan dikirim lewat tenggat (fakta). Akibatnya jadwal penyuntinganku berantakan (dampak). Aku butuh waktu cukup untuk memeriksa semuanya (kebutuhan). Bisa dikirim paling lambat pukul 18.00 sehari sebelum tenggat? (permintaan)"`,
+    kartu: [
+      ["Definisi konflik interpersonal?", "Ketidaksesuaian penting antara dua orang atau lebih soal tujuan, kepentingan, nilai, persepsi, atau cara bertindak yang membuat relasi menegang."],
+      ["Sebutkan 8 sumber konflik.", "Tujuan dan kepentingan, kelangkaan sumber daya, nilai dan standar, persepsi dan atribusi, komunikasi buruk, peran tidak jelas, ketidakadilan, emosi dan kebutuhan psikologis."],
+      ["Dua dimensi model Thomas–Kilmann?", "Asertivitas (kepentingan sendiri) dan kooperativitas (kepentingan orang lain)."],
+      ["Lima gaya konflik Thomas–Kilmann?", "Competing, accommodating, avoiding, compromising, collaborating."],
+      ["Gaya konflik yang tinggi asertif dan tinggi kooperatif?", "Collaborating (kolaborasi)."],
+      ["Kapan gaya competing tepat dipakai?", "Saat keputusan harus cepat, ada risiko serius, atau perlu menegakkan aturan yang jelas seperti larangan plagiarisme."],
+      ["Tiga fase model eskalasi Glasl?", "Menang-menang (tahap 1–3), menang-kalah (4–6), kalah-kalah (7–9)."],
+      ["Tahap 9 Glasl disebut apa?", "Kehancuran bersama (together into the abyss)."],
+      ["Beda posisi dan kepentingan?", "Posisi: apa yang diminta secara langsung. Kepentingan: alasan atau kebutuhan di balik permintaan itu."],
+      ["Pola kalimat asertif untuk de-eskalasi?", "Fakta, dampak, kebutuhan, permintaan."],
+      ["Tiga bentuk intervensi pihak ketiga?", "Fasilitasi, mediasi, dan keputusan formal."]
+    ]
+  },
+  {
+    id: "w7",
+    judul: "Minggu 7: Constructive Conflict Resolution",
+    ring: "Penyelesaian konflik konstruktif berpegang pada 5 prinsip dan 4 komponen: problem solving, kesepakatan, tindak lanjut, dan I-message (Thomas Gordon).",
+    isi: `## Konsep
+Penyelesaian konflik konstruktif adalah cara menyelesaikan perbedaan pendapat, kepentingan, atau tujuan secara positif, terbuka, adil, dan berorientasi solusi. Konflik yang dikelola dengan baik justru bisa memperkuat hubungan, memunculkan ide baru, dan membangun kepercayaan.
+
+## Lima prinsip
+- **Saling menghormati**: beda pendapat bukan alasan menyerang pribadi.
+- **Komunikasi terbuka dan jujur**: jangan menyembunyikan masalah atau menilai dari asumsi.
+- **Fokus pada masalah, bukan orangnya**.
+- **Bersedia mendengarkan** tanpa memotong.
+- **Berorientasi pada solusi bersama**, bukan memaksakan kehendak.
+
+## Empat komponen utama
+Problem solving, kesepakatan (agreement), tindak lanjut (follow-up), dan I-message. Keempatnya berjalan sebagai satu rangkaian.
+
+## Langkah problem solving
+1. **Identifikasi masalah** berdasarkan fakta, bukan prasangka atau emosi.
+2. **Cari akar penyebab**: Apa yang sebenarnya terjadi? Ada salah paham? Tanggung jawab tidak jelas? Kebutuhan yang belum terpenuhi? Komunikasinya macet?
+3. **Dengarkan perspektif setiap pihak** dengan mendengarkan aktif.
+4. **Kembangkan alternatif solusi**, misalnya membagi ulang tugas, membuat jadwal, menunjuk penanggung jawab, evaluasi berkala, atau menyepakati tenggat.
+5. **Evaluasi dan pilih solusi**: adil? bisa dijalankan? memenuhi kebutuhan semua pihak? menyelesaikan akar masalah? mencegah konflik berulang?
+6. **Laksanakan solusi** sesuai tanggung jawab masing-masing.
+
+## Kesepakatan (agreement)
+Hasil negosiasi tentang tindakan yang diterima dan dijalankan bersama, **bukan hasil paksaan**.
+
+Ciri kesepakatan yang baik: **jelas, adil, realistis, spesifik, punya batas waktu, dan disetujui bersama**.
+
+Unsur yang harus ada:
+- **Masalah**: persoalan yang diselesaikan.
+- **Solusi**: tindakan yang disepakati.
+- **Tanggung jawab**: siapa yang melaksanakan.
+- **Waktu**: kapan tenggatnya.
+- **Indikator keberhasilan**: ukuran bahwa kesepakatan sudah terlaksana.
+- **Evaluasi**: cara menilai hasilnya.
+
+## Langkah tindak lanjut (follow-up)
+Tanpa tindak lanjut, kesepakatan hanya jadi janji.
+1. **Tentukan waktu evaluasi**, misalnya setiap akhir minggu.
+2. **Pantau pelaksanaan**, misalnya ketua mengecek progres tiap bagian.
+3. **Identifikasi kendala**: beban terlalu berat, masalah teknis, jadwal berubah, atau informasi tidak tersampaikan.
+4. **Evaluasi**: Semua sudah menjalankan tanggung jawab? Masalah utama selesai? Komunikasi membaik? Masih ada yang tidak puas?
+5. **Perbaiki kesepakatan** bila solusinya belum efektif.
+
+## I-message (Thomas Gordon)
+Teknik menyampaikan perasaan, dampak, dan kebutuhan dari sudut pandang diri sendiri, sehingga lawan bicara tidak merasa diserang dan tidak defensif.
+
+Empat unsur:
+- **Perasaan**: kecewa, khawatir, tidak nyaman, bingung, terbebani.
+- **Perilaku atau situasi**: fakta konkret, bukan label karakter.
+- **Dampak**: pengaruhnya terhadap dirimu atau pekerjaan.
+- **Harapan**: permintaan yang konkret.
+
+## Langkah menyusun I-message
+1. Mulai dengan **"Saya merasa ..."** (perasaan).
+2. Lanjutkan dengan **"ketika ..."** (perilaku atau situasi faktual).
+3. Jelaskan **"karena ..."** (dampaknya).
+4. Tutup dengan **"Saya berharap ..."** (permintaan konkret).
+5. Periksa ulang: tidak ada kata "selalu", "tidak pernah", atau label seperti "malas".
+
+## Contoh lengkap
+"Saya merasa kecewa ketika kamu tidak memberi kabar bahwa kamu tidak bisa hadir rapat, karena saya jadi kesulitan mengatur pembagian tugas kelompok. Saya berharap ke depannya kamu bisa mengabari lebih awal kalau berhalangan."
+
+## I-message vs you-message
+- **Fokus**: I-message pada perasaan dan pengalaman diri, you-message pada perilaku orang lain.
+- **Orientasi**: I-message menjelaskan dampak, you-message menyalahkan.
+- **Bahasa**: I-message tidak menghakimi, you-message cenderung menuduh.
+- **Respons yang muncul**: I-message mendorong empati, you-message memicu sikap defensif.
+- **Hasil**: I-message membangun pemahaman, you-message sering berujung debat.`,
+    kartu: [
+      ["Empat komponen penyelesaian konflik konstruktif?", "Problem solving, kesepakatan (agreement), tindak lanjut (follow-up), I-message."],
+      ["Lima prinsip penyelesaian konflik konstruktif?", "Saling menghormati, komunikasi terbuka dan jujur, fokus pada masalah, bersedia mendengarkan, berorientasi solusi bersama."],
+      ["Enam tahapan problem solving?", "Identifikasi masalah, cari akar penyebab, dengarkan perspektif, kembangkan alternatif, evaluasi dan pilih, laksanakan."],
+      ["Ciri kesepakatan yang baik?", "Jelas, adil, realistis, spesifik, punya batas waktu, disetujui bersama."],
+      ["Enam unsur dalam kesepakatan?", "Masalah, solusi, tanggung jawab, waktu, indikator keberhasilan, evaluasi."],
+      ["Lima tahapan tindak lanjut?", "Tentukan waktu evaluasi, pantau pelaksanaan, identifikasi kendala, evaluasi, perbaiki bila perlu."],
+      ["Siapa tokoh yang dikaitkan dengan I-message?", "Psikolog Thomas Gordon."],
+      ["Rumus I-message?", "Saya merasa ... ketika ... karena ... Saya berharap ..."],
+      ["Empat unsur I-message?", "Perasaan, perilaku atau situasi, dampak, harapan atau permintaan."],
+      ["Respons yang biasanya dipicu you-message?", "Sikap defensif, yang sering berujung perdebatan."]
+    ]
+  },
+  {
+    id: "w8",
+    judul: "Minggu 8: Struktur Organisasi di Perusahaan IT",
+    ring: "Struktur organisasi IT membagi tugas, wewenang, dan alur pelaporan. Materinya: komponen dan tingkatan manajemen, peran (CEO sampai SRE), alur komunikasi, sinkron vs asinkron, jenis miskomunikasi, dan strategi memperbaikinya.",
+    isi: `## Konsep
+Struktur organisasi adalah susunan formal pembagian tugas, tanggung jawab, wewenang, hubungan pelaporan, dan koordinasi. Ini bukan sekadar bagan jabatan, tetapi mekanisme agar berbagai keahlian bergerak ke tujuan yang sama. Developer bisa membuat fitur sesuai spesifikasi, tapi kalau spesifikasinya tidak sesuai kebutuhan pelanggan, produknya tetap gagal.
+
+## Empat komponen utama
+- **Kepemimpinan dan strategi** (CEO, CTO, CIO): arah perusahaan, investasi teknologi, tata kelola.
+- **Bisnis dan produk** (Product Manager, Business Analyst, Project Manager): kebutuhan pelanggan, prioritas fitur, ruang lingkup.
+- **Pengembangan teknologi** (Software Engineer, Architect, QA, DevOps): membangun, menguji, dan menjalankan sistem.
+- **Pendukung dan pengendalian** (HR, Finance, Legal, Security, IT Support).
+
+## Empat tingkatan manajemen
+1. **Strategis**: CEO, CTO, CIO, COO. Menetapkan visi, strategi, investasi, dan kebijakan.
+2. **Taktis**: Engineering Manager, Head of Product, Head of QA. Menerjemahkan strategi menjadi program dan alokasi sumber daya.
+3. **Koordinasi teknis**: Tech Lead, Product Manager, Project Manager. Mengatur prioritas, keputusan teknis, dan dependensi.
+4. **Pelaksana**: Developer, QA Engineer, Designer, DevOps Engineer. Menghasilkan perangkat lunak, desain, pengujian, dan layanan operasional.
+
+Jabatan tidak sama dengan keahlian teknis. Ada dua jalur karier: **management track** (Engineering Manager, Director, CTO) dan **individual contributor track** (Senior, Staff, Principal, Distinguished Engineer).
+
+## Peran kunci
+- **CEO**: visi, strategi, alokasi investasi, dan menyelesaikan konflik prioritas antarunit.
+- **CTO**: strategi arsitektur, standar teknis, risiko teknis dan technical debt, budaya engineering.
+- **Product Manager**: masalah pengguna, visi produk, prioritas fitur, backlog, indikator keberhasilan. Tidak sama dengan Project Manager.
+- **Project/Delivery Manager**: jadwal, ruang lingkup, dependensi, risiko keterlambatan, laporan progres.
+- **Business Analyst**: menggali kebutuhan, memetakan proses bisnis, menulis use case dan acceptance criteria.
+- **UI/UX Designer**: riset pengguna, user flow, wireframe, prototipe, uji usability, termasuk menjelaskan state (memuat, berhasil, gagal) ke developer.
+- **Software Engineer**: backend, frontend, mobile, full-stack, dan architect.
+- **QA Engineer**: strategi dan skenario uji, pengujian manual atau otomatis, verifikasi bug. Sebaiknya dilibatkan sejak perencanaan, bukan hanya di akhir.
+- **DevOps/Platform/SRE**: CI/CD, cloud dan container, monitoring, backup, dan pemulihan insiden. SRE fokus pada rekayasa keandalan, DevOps pada kolaborasi dan otomasi.
+
+## Komunikasi organisasi
+Ukuran keberhasilan komunikasi bukan "pesannya sudah terkirim", tetapi **pesannya dipahami dan menghasilkan tindakan yang tepat**. Empat unsurnya: **kejelasan, konteks, ketertelusuran, dan umpan balik**.
+
+## Empat arah alur informasi
+- **Vertikal**: ke bawah (CTO menetapkan standar keamanan) dan ke atas (QA melaporkan bug kritis). Bermasalah bila laporan risiko dari bawah tidak ditanggapi.
+- **Horizontal**: antarpihak setara, misalnya backend dan frontend menyepakati kontrak API. Banyak bug muncul di batas integrasi, misalnya backend mengirim status payment_pending tapi frontend hanya menangani success dan failed.
+- **Diagonal**: lintas fungsi dan tingkat, misalnya QA langsung menghubungi CTO soal risiko keamanan. Cepat, tapi keputusannya harus dicatat dan dibagikan.
+- **Eksternal**: klien, pengguna, vendor, mitra pembayaran, auditor. Terjemahkan istilah teknis menjadi dampak bisnis.
+
+## Sinkron vs asinkron
+- **Sinkron** (rapat, video call, pair programming): klarifikasi cepat, cocok untuk masalah kompleks dan darurat. Kekurangannya mengganggu fokus dan keputusan sering tidak terdokumentasi.
+- **Asinkron** (email, komentar pull request, ticket, dokumentasi): lebih sedikit rapat, ada waktu berpikir, mudah ditelusuri, cocok lintas zona waktu. Kekurangannya klarifikasi lambat dan pesan mudah disalahartikan.
+- Komentar code review "Please fix this" kurang membantu. Lebih baik sebutkan lokasi masalah, risikonya, dan alternatif perbaikannya.
+
+## Enam jenis miskomunikasi dan solusinya
+1. **Ambiguitas kebutuhan** ("aplikasi harus cepat"). Solusinya user story, acceptance criteria, dan target yang terukur.
+2. **Interface mismatch** (kontrak API berbeda). Solusinya kontrak API eksplisit, contoh payload, dan contract testing.
+3. **Perubahan tidak tersebar**. Solusinya **single source of truth** dan catatan perubahan.
+4. **Beda tafsir pesan tertulis** ("fiturnya sudah selesai"). Solusinya status yang jelas: implementation complete, QA passed, ready for release, released.
+5. **Communication overload**. Solusinya tentukan kanal per tujuan dan simpan keputusan di tempat yang bisa dicari.
+6. **Konflik asumsi dan perspektif** (developer, PM, QA punya prioritas berbeda). Solusinya sepakati kriteria keputusan, pemilik keputusan, dan jalur eskalasi.
+
+## Langkah strategi memperbaiki komunikasi tim IT
+1. Terapkan **single source of truth**: backlog untuk kebutuhan, ADR untuk keputusan arsitektur, spesifikasi API berversi, issue tracker, dokumentasi, dan release notes.
+2. Tetapkan **protokol komunikasi**: kanal, waktu respons, format pesan, jalur eskalasi, dan tingkat urgensi yang eksplisit.
+3. Pakai **standar dokumentasi kebutuhan**: tujuan, perilaku yang diharapkan, batasan, acceptance criteria, penanganan gagal, dan kriteria selesai.
+4. Bangun **psychological safety**: aman bertanya, mengakui salah, dan melaporkan risiko. Pemimpin merespons dengan investigasi, bukan mencari kambing hitam.
+5. Lakukan **retrospektif** setelah sprint, rilis, atau insiden. Hasilnya berupa tindakan yang jelas, punya penanggung jawab, dan dievaluasi kembali.`,
+    kartu: [
+      ["Empat komponen utama struktur organisasi IT?", "Kepemimpinan dan strategi, bisnis dan produk, pengembangan teknologi, pendukung dan pengendalian."],
+      ["Empat tingkatan manajemen di perusahaan IT?", "Strategis, taktis, koordinasi teknis, pelaksana."],
+      ["Dua jalur karier di perusahaan IT yang matang?", "Management track dan individual contributor (IC) track."],
+      ["Beda Product Manager dan Project Manager?", "Product Manager mengarahkan produk (masalah pengguna, prioritas fitur). Project Manager mengoordinasikan pelaksanaan (jadwal, ruang lingkup, dependensi)."],
+      ["Beda SRE dan DevOps?", "SRE menekankan rekayasa keandalan. DevOps adalah pendekatan kolaborasi dan otomasi yang lebih luas. Keduanya beririsan tapi tidak identik."],
+      ["Empat unsur komunikasi tim IT?", "Kejelasan, konteks, ketertelusuran, umpan balik."],
+      ["Empat arah alur informasi?", "Vertikal, horizontal, diagonal, eksternal."],
+      ["Contoh masalah komunikasi horizontal di software?", "Backend mengirim status payment_pending, tapi frontend hanya menangani success dan failed."],
+      ["Sebutkan 6 jenis miskomunikasi di tim IT.", "Ambiguitas kebutuhan, interface mismatch, perubahan tidak tersebar, beda tafsir pesan tertulis, communication overload, konflik asumsi dan perspektif."],
+      ["Apa itu single source of truth?", "Satu lokasi resmi untuk tiap jenis informasi (backlog, ADR, spesifikasi API, issue tracker) agar semua orang memakai versi yang sama."],
+      ["Apa itu psychological safety?", "Kondisi tim yang membuat anggota merasa aman bertanya, mengakui kesalahan, melaporkan risiko, dan tidak setuju secara profesional."]
+    ]
+  },
+  {
+    id: "w9",
+    judul: "Minggu 9: Struktur Organisasi dalam Perusahaan IT (lanjutan)",
+    ring: "Materinya sama dengan Minggu 8, kali ini dipakai untuk latihan: siapa memegang keputusan apa, ke mana sebuah informasi harus dikirim, dan cara memperbaiki miskomunikasi dalam studi kasus.",
+    isi: `## Ringkasan cepat
+Struktur organisasi mengatur siapa mengerjakan apa, siapa berwenang memutuskan, dan ke mana laporan mengalir. Keberhasilan perusahaan IT ditentukan oleh **sambungan** antara bisnis, produk, teknologi, dan operasional, bukan oleh satu fungsi saja.
+- Empat komponen: kepemimpinan dan strategi, bisnis dan produk, pengembangan teknologi, pendukung dan pengendalian.
+- Empat tingkatan: strategis, taktis, koordinasi teknis, pelaksana.
+- Dua jalur karier: management track dan individual contributor track. Jabatan tinggi tidak selalu berarti keahlian teknis paling dalam.
+
+## Peta peran untuk dihafal
+- **CEO**: arah bisnis dan investasi. Contoh: memilih fokus ke platform SaaS daripada proyek aplikasi pesanan.
+- **CTO**: arah dan standar teknologi, risiko teknis, technical debt. Contoh: standar API dan strategi migrasi sistem lama.
+- **Product Manager**: masalah pengguna dan prioritas fitur. Contoh: memprioritaskan pembayaran digital karena banyak transaksi gagal.
+- **Project/Delivery Manager**: jadwal, dependensi, risiko terlambat. Di tim Agile perannya bisa terbagi ke Scrum Master, Product Owner, atau Engineering Manager.
+- **Business Analyst**: mengubah permintaan umum ("bayar harus mudah") menjadi alur, validasi, penanganan gagal, dan kebutuhan audit.
+- **UI/UX Designer**: riset, user flow, prototipe, dan menjelaskan setiap state layar.
+- **Software Engineer**: backend, frontend, mobile, full-stack, architect.
+- **QA**: skenario uji, verifikasi bug, quality gate. Dilibatkan sejak perencanaan.
+- **DevOps/SRE**: CI/CD, infrastruktur, monitoring, backup, pemulihan insiden.
+
+## Langkah menganalisis studi kasus komunikasi organisasi
+1. **Petakan aktornya**: tulis setiap peran yang terlibat dan tingkatannya (strategis, taktis, koordinasi teknis, pelaksana).
+2. **Tentukan arah alur informasinya**: vertikal ke bawah, vertikal ke atas, horizontal, diagonal, atau eksternal.
+3. **Cari titik putusnya**: informasi apa yang terlambat, tidak lengkap, atau ditafsirkan berbeda?
+4. **Cocokkan dengan jenis miskomunikasi**: ambiguitas kebutuhan, interface mismatch, perubahan tidak tersebar, beda tafsir pesan tertulis, communication overload, atau konflik asumsi.
+5. **Pilih kanal yang tepat**: sinkron untuk masalah kompleks atau darurat, asinkron untuk hal yang perlu ditelusuri dan dipikirkan.
+6. **Usulkan strategi perbaikan**: single source of truth, protokol komunikasi, standar dokumentasi kebutuhan, psychological safety, atau retrospektif.
+7. **Tutup dengan tindakan konkret**: siapa melakukan apa, di mana dicatat, dan kapan dievaluasi.
+
+## Contoh analisis
+Kasus: backend mengirim status payment_pending, tapi frontend hanya menangani success dan failed. Pengguna melihat layar kosong saat pembayaran masih diproses.
+1. Aktor: backend dan frontend engineer (pelaksana), QA, Product Manager.
+2. Alur: horizontal (backend ke frontend).
+3. Titik putus: kontrak API tidak menyebut semua kemungkinan status.
+4. Jenis: **interface mismatch**.
+5. Kanal: diskusi sinkron 15 menit untuk menyamakan pemahaman, lalu dicatat secara asinkron.
+6. Strategi: spesifikasi API berversi sebagai single source of truth, contoh payload, dan contract testing. QA menambah skenario uji untuk status pending.
+7. Tindakan: backend memperbarui spesifikasi hari ini, frontend menambah tampilan "menunggu konfirmasi", QA menguji sebelum rilis.
+
+## Sinkron vs asinkron
+- **Sinkron**: cepat klarifikasi, cocok untuk masalah ambigu, konflik, dan darurat. Kekurangannya butuh waktu yang sama, memotong fokus, dan keputusan sering tidak tercatat.
+- **Asinkron**: lebih sedikit rapat, ada waktu berpikir, mudah ditelusuri, cocok lintas zona waktu. Kekurangannya klarifikasi lambat, pesan bisa disalahartikan, dan informasi mudah tertimbun.
+- Kombinasi terbaik: diskusikan secara sinkron bila buntu, lalu **catat keputusannya** di sumber resmi.
+
+## Komunikasi eksternal
+Terjemahkan bahasa teknis ke dampak bisnis. Daripada "service dependency gagal", katakan bahwa sebagian transaksi tidak bisa diproses karena layanan mitra terganggu, lalu sebutkan dampaknya, mitigasinya, dan kapan kabar berikutnya dikirim.
+
+## Pertanyaan retrospektif
+- Informasi apa yang datang terlambat?
+- Keputusan mana yang tidak tercatat?
+- Di mana asumsi kita berbeda?
+- Perbaikan proses apa yang paling berdampak?`,
+    kartu: [
+      ["Apa yang dimaksud struktur organisasi?", "Susunan formal pembagian tugas, tanggung jawab, wewenang, hubungan pelaporan, dan koordinasi antarindividu atau unit kerja."],
+      ["Tugas Business Analyst?", "Menggali kebutuhan, memetakan proses bisnis, menyusun use case, aturan bisnis, dan acceptance criteria."],
+      ["Kenapa QA sebaiknya dilibatkan sejak perencanaan?", "Supaya kesalahan pada kebutuhan dan desain tercegah lebih awal, bukan baru ketahuan di akhir."],
+      ["Beda downward dan upward communication?", "Downward: dari manajemen ke pelaksana (standar, target, prioritas). Upward: dari pelaksana ke manajemen (hambatan, bug kritis, risiko)."],
+      ["Apa syarat agar komunikasi diagonal tetap sehat?", "Tetap transparan: keputusan yang berdampak luas dicatat dan dibagikan ke pihak terkait."],
+      ["Contoh komentar code review yang baik?", "Menyebut lokasi masalah, risikonya, dan alternatif perbaikan, bukan sekadar 'Please fix this'."],
+      ["Solusi untuk ambiguitas kebutuhan?", "User story, acceptance criteria, contoh konkret, dan persyaratan nonfungsional yang terukur."],
+      ["Status kerja yang jelas untuk menghindari salah tafsir 'sudah selesai'?", "Implementation complete, QA passed, ready for release, released."],
+      ["Lokasi resmi untuk keputusan arsitektur?", "Architecture Decision Record (ADR)."],
+      ["Isi standar dokumentasi kebutuhan?", "Masalah atau tujuan, perilaku yang diharapkan, batasan dan dependensi, acceptance criteria, penanganan kondisi gagal, kriteria selesai."]
+    ]
+  },
+  {
+    id: "w10",
+    judul: "Minggu 10: Kesehatan Psikologis dalam Tim",
+    ring: "Tim yang sehat secara psikologis bukan tim yang selalu nyaman, tetapi tim yang aman untuk bicara terbuka sambil tetap menjaga standar. Materinya: 6 dimensi, psychological safety vs standar, budaya feedback, tekanan deadline, dan SBAR.",
+    isi: `## Konsep
+Kesejahteraan psikologis tim (team psychological well-being) adalah istilah payung untuk kondisi ketika anggota bisa bekerja dengan sehat secara psikologis: merasa dihargai, bisa berpartisipasi, mendapat dukungan, dan menjalankan tugas tanpa tekanan antarpribadi yang merusak.
+
+**Aman tidak sama dengan selalu nyaman.** Psychological safety bukan berarti bebas konflik atau bebas tuntutan kinerja. Justru karena aman, masalah bisa dibicarakan terbuka, ide berbeda bisa disampaikan, dan kekurangan bisa diakui.
+
+Kesejahteraan individu, iklim tim, psychological safety, dan kesehatan organisasi saling berkaitan tapi **tidak identik**. Contoh: seseorang bisa bahagia secara pribadi tapi tidak berani bicara di kelompok, atau tim bisa akrab berteman tapi tidak punya cara memberi kritik teknis yang objektif. Suasana menyenangkan belum tentu berarti tim sehat.
+
+## Enam dimensi kesejahteraan psikologis tim
+- **Keamanan interpersonal**: aman bertanya, mengakui salah, dan berbeda pendapat. Tandanya anggota berani menyampaikan risiko.
+- **Dukungan sosial**: bantuan yang wajar tersedia. Tandanya rekan membantu saat beban naik.
+- **Penghormatan dan keadilan**: kontribusi dan perlakuan dinilai adil. Tandanya kritik tidak berubah menjadi hinaan.
+- **Kejelasan peran**: tanggung jawab dan ekspektasi dipahami. Tandanya tidak ada tugas penting yang terlantar.
+- **Kemampuan mengelola tekanan**: tuntutan, prioritas, dan emosi bisa diatur. Tandanya beban kerja bisa diungkapkan tanpa stigma.
+- **Pembelajaran dan perbaikan**: kesalahan jadi bahan perbaikan proses. Tandanya insiden dianalisis tanpa mencari kambing hitam.
+
+## Kenapa penting untuk kinerja
+Anggota yang merasa aman lebih berani berpendapat, mengakui salah, minta bantuan, memberi feedback, dan melaporkan risiko. Hasilnya komunikasi terbuka, kepercayaan, belajar dari kesalahan, dan konflik yang konstruktif. Agar manfaatnya optimal, ini perlu didukung pembagian tugas yang jelas, sumber daya cukup, kepemimpinan yang suportif, dan akuntabilitas.
+
+## Manfaat dan batasan psychological safety
+Manfaat:
+- **Voice behavior** meningkat: berani menyampaikan pendapat, risiko, dan saran.
+- Tim belajar lewat pertanyaan, diskusi, dan evaluasi kesalahan.
+- Lebih mudah minta bantuan.
+- Masalah terdeteksi lebih dini.
+- Kolaborasi dan pengambilan keputusan membaik.
+
+Batasan:
+- Merasa aman belum tentu **terampil** menyampaikan masalah.
+- Diam belum tentu tidak aman. Bisa jadi sedang berpikir, menunggu waktu yang tepat, atau gaya komunikasinya berbeda.
+- Rasa aman tidak menghapus stres kalau bebannya memang tidak realistis secara struktural.
+
+## Cara psychological safety terbentuk
+1. **Respons pemimpin terhadap pertanyaan**: dijawab tanpa mengejek. Saat bug dilaporkan, ucapkan terima kasih lalu bantu cari penyebabnya.
+2. **Norma diskusi yang adil**: semua dapat giliran bicara, kritik diarahkan ke ide, kode, atau proses, bukan ke orangnya.
+3. **Kesalahan ditangani untuk belajar**: dianalisis lewat fakta, penyebab, dan perbaikan sistem. Akuntabilitas tetap berlaku bila ada kelalaian.
+4. **Partisipasi setara**: anggota yang pendiam juga diberi ruang menyampaikan informasi dan risiko.
+
+## Psychological safety vs standar kinerja
+Dua dimensi yang berbeda, jadi ada empat kombinasi:
+- **Aman tinggi + standar tinggi**: kondisi ideal. Berani mengakui salah dan minta bantuan, tetap bertanggung jawab atas kualitas.
+- **Aman tinggi + standar rendah**: nyaman tapi tanpa akuntabilitas.
+- **Aman rendah + standar tinggi**: takut gagal, masalah disembunyikan.
+- **Aman rendah + standar rendah**: keterlibatan dan pembelajaran melemah.
+
+Contoh kalimat:
+- "Bug ini harus diperbaiki sebelum rilis." Tuntutan kualitas yang sah.
+- "Bagaimana bug ini lolos pengujian, dan apa yang perlu kita ubah?" Berorientasi belajar.
+- "Kamu programmer yang tidak becus." Serangan personal yang membuat orang enggan melapor lagi.
+
+## Budaya feedback
+Budaya feedback adalah norma yang menjadikan umpan balik bagian rutin dari kerja. Feedback yang berguna menjelaskan lima hal:
+1. Perilaku atau hasil kerja yang dibahas.
+2. Standar atau tujuan acuannya.
+3. Dampaknya.
+4. Perubahan konkret yang bisa dilakukan.
+5. Dukungan yang tersedia.
+
+Tiga jenis feedback, dan ketiganya perlu:
+- **Apresiatif**: memperkuat perilaku baik. "Dokumentasi API-mu bikin tim frontend integrasi lebih cepat."
+- **Korektif**: menunjukkan kesenjangan. "Fungsi ini belum menangani input kosong. Tambahkan validasi dan tesnya."
+- **Pengembangan**: untuk pertumbuhan jangka panjang. "Sprint depan coba pimpin diskusi arsitektur."
+
+Ciri feedback efektif: **spesifik, relevan, tepat waktu, bisa ditindaklanjuti, proporsional, dan dialogis**. Bandingkan "Kamu tidak teliti" dengan "Dua dari lima kasus uji belum mencakup input kosong. Yuk tambahkan sebelum di-merge."
+
+## Langkah menerima feedback tanpa defensif
+1. **Dengarkan sampai selesai**, jangan menyela atau langsung menyusun pembelaan.
+2. **Klarifikasi bukti**: minta contoh, standar, atau konteksnya.
+3. **Pisahkan fakta dari tafsiran**: apakah feedback-nya relevan dan didukung data?
+4. **Tentukan tindak lanjut**: perubahan, dukungan, atau hal yang masih perlu diklarifikasi.
+
+Menerima feedback tidak berarti menelan semuanya. Feedback bisa keliru atau bias, dan kamu berhak minta bukti secara profesional.
+
+## Kesalahan umum dalam budaya feedback
+- Feedback hanya muncul saat kinerja buruk.
+- Kritik di depan umum untuk mempermalukan.
+- Feedback dipakai untuk unjuk kuasa.
+- Penerima tidak diberi kesempatan menjelaskan.
+- Tidak ada sumber daya atau kesempatan untuk memperbaiki.
+- Keterbukaan dianggap kelemahan.
+- Pujian dan kritik terlalu umum.
+
+## Deadline dan perilaku tim
+Tekanan yang terkelola memobilisasi usaha, tetapi tuntutan yang melebihi sumber daya dan waktu pemulihan memicu kelelahan, konflik, dan kesalahan. Mekanisme yang terjadi:
+- **Penyempitan perhatian**: risiko lain seperti keamanan atau dokumentasi terabaikan.
+- **Reaktivitas emosional naik**: mudah tersinggung atau defensif.
+- **Kapasitas koordinasi turun**: informasi tidak lengkap, asumsi tidak dicek.
+- **Perilaku menyalahkan**.
+- **Penundaan pelaporan masalah** karena takut dihukum.
+
+Tekanan sehat vs tidak sehat:
+- Tujuan: jelas, atau berubah tanpa penjelasan.
+- Prioritas: disepakati, atau semua dianggap mendesak.
+- Beban kerja: sesuai kapasitas, atau terus bertambah.
+- Komunikasi: ringkas dan faktual, atau menyalahkan dan menyindir.
+- Kesalahan: dilaporkan, atau disembunyikan.
+- Istirahat: direncanakan, atau dikorbankan sebagai tanda loyalitas.
+- Keputusan: berdasarkan risiko dan informasi, atau berdasarkan panik.
+
+## Langkah menyusun pesan SBAR
+SBAR berasal dari dunia keselamatan klinis dan bisa dipakai untuk melaporkan masalah secara ringkas.
+1. **S, Situation**: apa yang sedang terjadi. "Laporan harus dikumpulkan besok pukul 10.00, analisis belum selesai."
+2. **B, Background**: konteks penting. "Dua anggota masih menunggu hasil pengujian, pembagian tugas belum diperbarui."
+3. **A, Assessment**: penilaian risikonya. "Kalau tetap sesuai rencana awal, kita berisiko terlambat."
+4. **R, Recommendation**: tindakan yang diusulkan. "Bagi ulang analisis, pasang tenggat internal malam ini, dan konsultasi ke dosen bila ruang lingkup perlu disesuaikan."
+
+SBAR merapikan pesan, tapi kualitas keputusan tetap bergantung pada ketepatan informasi dan kewenangan pengambil keputusan.
+
+## Langkah protokol komunikasi saat deadline
+1. **Nyatakan kondisi secara faktual**: apa yang selesai, apa yang belum, kapan tenggatnya.
+2. **Identifikasi risiko utama**.
+3. **Tetapkan prioritas**: mana yang wajib, bisa disederhanakan, ditunda, atau butuh persetujuan perubahan ruang lingkup.
+4. **Tentukan pemilik tindakan**: siapa melakukan apa, kapan update berikutnya, siapa yang perlu diberi tahu.
+5. **Periksa ulang dan eskalasi**: berhasil? perlu menyesuaikan target atau menaikkan keputusan ke pihak berwenang?`,
+    kartu: [
+      ["Apakah psychological safety berarti tim selalu nyaman dan bebas konflik?", "Tidak. Artinya tim aman membicarakan masalah, menyampaikan ide berbeda, dan mengakui kekurangan, sambil tetap ada tuntutan kinerja."],
+      ["Enam dimensi kesejahteraan psikologis tim?", "Keamanan interpersonal, dukungan sosial, penghormatan dan keadilan, kejelasan peran, kemampuan mengelola tekanan, pembelajaran dan perbaikan."],
+      ["Apa itu voice behavior?", "Keberanian menyampaikan pendapat, risiko, dan saran perbaikan."],
+      ["Tiga batasan psychological safety?", "Merasa aman belum tentu terampil bicara, diam belum tentu tidak aman, dan rasa aman tidak menghapus stres akibat beban yang tidak realistis."],
+      ["Empat cara psychological safety terbentuk?", "Respons pemimpin terhadap pertanyaan, norma diskusi yang adil, penanganan kesalahan untuk belajar, dan partisipasi yang setara."],
+      ["Kombinasi aman rendah + standar tinggi berisiko apa?", "Takut gagal dan menyembunyikan masalah."],
+      ["Tiga jenis feedback?", "Apresiatif, korektif, dan pengembangan."],
+      ["Enam ciri feedback yang efektif?", "Spesifik, relevan, tepat waktu, bisa ditindaklanjuti, proporsional, dialogis."],
+      ["Empat langkah menerima feedback tanpa defensif?", "Dengarkan sampai selesai, klarifikasi bukti, pisahkan fakta dari tafsiran, tentukan tindak lanjut."],
+      ["Kepanjangan SBAR?", "Situation, Background, Assessment, Recommendation."],
+      ["Lima mekanisme psikologis saat tekanan deadline?", "Penyempitan perhatian, reaktivitas emosional naik, kapasitas koordinasi turun, perilaku menyalahkan, penundaan pelaporan masalah."]
+    ]
+  },
+  {
+    id: "w11",
+    judul: "Minggu 11: Komunikasi Profesional dalam Lingkungan Industri",
+    ring: "Komunikasi profesional berdiri di atas 5 prinsip psikologis. Praktiknya: kerangka Konteks–Dampak–Solusi–Konfirmasi, menghadapi klien dan atasan, 6 tahap menangani komplain, etika chat dan email, eskalasi 4 level, serta matriks RACI.",
+    isi: `## Konsep
+Komunikasi profesional bukan cuma menyampaikan informasi, tetapi juga mengelola emosi, menafsirkan pesan, memahami kebutuhan pihak lain, dan mengambil keputusan dalam hubungan kerja. Di industri, kondisinya jarang ideal: tenggat ketat, tuntutan klien, kepentingan berbeda, informasi terbatas, dan wewenang yang timpang.
+
+## Lima prinsip psikologis
+1. **Regulasi emosi**: kelola emosi sebelum merespons. Saat klien bilang hasil tidak sesuai kesepakatan, jangan langsung membantah. Cek fakta, pahami keluhannya, lalu jawab secara terukur.
+2. **Perspective-taking**: pahami sudut pandang dan keterbatasan pihak lain tanpa harus menyetujui semuanya. Klien butuh revisi cepat karena mau presentasi ke direksi, tapi itu bukan alasan menjanjikan hal yang tidak realistis.
+3. **Mendengarkan aktif**: memperhatikan, bertanya klarifikasi, memparafrasekan, dan mengonfirmasi kesepahaman.
+4. **Asertivitas**: tegas, jelas, dan tetap hormat. Bandingkan dengan pasif (masalah terpendam, beban tidak realistis), agresif (konflik, kepercayaan turun), dan pasif-agresif (salah paham berkepanjangan).
+5. **Sadar hierarki dan psychological safety**: hormati struktur organisasi, tetapi jangan biarkan hierarki menghambat pelaporan risiko atau fakta penting.
+
+## Langkah kerangka komunikasi untuk klien dan atasan
+1. **Konteks**: apa yang terjadi, disampaikan secara faktual.
+2. **Dampak**: pengaruhnya pada target, kualitas, biaya, atau waktu.
+3. **Solusi**: tindakan atau alternatif yang kamu rekomendasikan.
+4. **Konfirmasi**: keputusan apa yang dibutuhkan, siapa bertindak, kapan tindak lanjutnya.
+
+## Menghadapi klien
+Fokusnya memahami kebutuhan, menjaga kepercayaan, mengelola ekspektasi, dan memperjelas kesepakatan.
+- Pahami kebutuhan dan kriteria keberhasilan klien.
+- Konfirmasi ruang lingkup dan prioritas.
+- Jelaskan batasan teknis, biaya, waktu, dan sumber daya.
+- **Jangan berjanji sebelum mengecek kelayakan.**
+- Dokumentasikan kesepakatan dan tindak lanjut.
+
+Contoh: "Terima kasih atas penjelasannya. Kami paham fitur ini dibutuhkan sebelum demo hari Jumat. Kami cek dulu dampaknya ke pekerjaan yang sedang jalan, lalu hari ini kami kabari estimasi dan alternatifnya."
+
+## Menghadapi atasan
+Fokusnya progres, risiko, keputusan yang dibutuhkan, dan rekomendasi, secara ringkas.
+- Laporkan fakta, bukan sekadar kesibukan.
+- Bandingkan progres dengan target.
+- Ungkap hambatan **sebelum** jadi krisis.
+- Bawa alternatif solusi beserta konsekuensinya.
+- Konfirmasi keputusan dan prioritas.
+
+Contoh: "Pak/Bu, modul autentikasi sudah lolos uji. Integrasi pembayaran tertunda karena dokumentasi API dari penyedia belum lengkap. Usul saya, tim menyelesaikan pengujian modul lain dulu sambil menunggu dokumentasinya. Kalau tenggat tetap Jumat, kita perlu menentukan fitur mana yang wajib ada."
+
+## Kenapa komplain bisa berubah jadi konflik
+- **Kesenjangan ekspektasi**: hasil berbeda dari yang diharapkan.
+- **Persepsi ketidakadilan**: merasa tidak didengar.
+- **Respons defensif**: buru-buru membela diri atau mencari yang salah.
+- **Tanggung jawab tidak jelas**: siapa yang memperbaiki dan kapan.
+
+Contoh buruk: pengguna mengeluh transaksi gagal, tim menjawab "Sistem kami tidak bermasalah." Itu tidak menjawab pengalaman pengguna, penyebabnya, maupun solusinya.
+
+Komplain tidak selalu berarti gagal. Komplain adalah informasi tentang jarak antara ekspektasi dan hasil. Tangani dua sisi sekaligus: **masalahnya secara objektif** dan **hubungannya secara interpersonal**.
+
+## Langkah menangani komplain
+1. **Dengarkan** tanpa menyela atau membantah.
+2. **Akui dampaknya**. Mengakui dampak tidak sama dengan mengakui kesalahan yang belum terbukti.
+3. **Klarifikasi**: fakta, waktu kejadian, bukti, ekspektasi, dan hasil yang dibutuhkan.
+4. **Verifikasi**: cek data, ruang lingkup kesepakatan, catatan kerja, dan penyebab.
+5. **Tawarkan solusi**: tindakan korektif, alternatif, penanggung jawab, dan estimasi waktu yang realistis.
+6. **Tindak lanjuti**: konfirmasi hasilnya dan catat langkah pencegahan.
+
+## Etika chat profesional
+Pesan tertulis bisa disimpan, diteruskan, dan jadi bukti kesepakatan.
+1. **Jelaskan konteks**. Jangan cuma "Pak, bagaimana?"
+2. **Ringkas tapi lengkap**: tujuan, informasi pendukung, tindakan yang dibutuhkan.
+3. **Sesuaikan urgensi dengan kanal**. Chat tidak otomatis harus dibalas saat itu juga.
+4. **Hormati jam kerja**. Jadwalkan pesan atau tulis bahwa tidak perlu dibalas di luar jam kerja.
+5. **Jaga kerahasiaan**. Jangan kirim kata sandi, data pribadi, atau dokumen rahasia ke grup yang tidak berwenang.
+
+Contoh perbaikan:
+- "Pak, revisinya gimana?" menjadi "Pak, mohon konfirmasi status revisi desain halaman utama agar saya bisa lanjut integrasi."
+- "Urgent!!! Tolong balas!" menjadi "Mohon konfirmasi sebelum pukul 13.00 karena keputusan ini memengaruhi jadwal pengujian pukul 15.00."
+- "Saya tidak bisa." menjadi "Saya belum bisa menyelesaikan dua tugas ini hari ini. Apakah integrasi pembayaran bisa diprioritaskan dibanding laporan dokumentasi?"
+- "Itu bukan tugas saya." menjadi "Bagian ini di luar tanggung jawab saya saat ini. Saya bisa bantu menghubungkan dengan tim yang menangani."
+
+## Langkah menulis email profesional
+Email cocok untuk komunikasi formal, dokumentasi keputusan, laporan, dan koordinasi lintas organisasi.
+1. **Subjek** yang menyebut topik atau tindakan, misalnya "Konfirmasi Prioritas Perbaikan Modul Transaksi".
+2. **Penerima** hanya pihak yang relevan dan berwenang.
+3. **Pembukaan** singkat berisi konteks.
+4. **Isi**: fakta, dampak, dan kebutuhan atau usulan.
+5. **Penutup**: tindak lanjut atau keputusan yang diminta, plus kapan kamu memberi kabar berikutnya.
+6. Salam penutup, nama, dan jabatan atau tim.
+7. Pakai **CC dan BCC** secara proporsional, bukan untuk mempermalukan atau menekan orang.
+
+## Memilih kanal
+- Pertanyaan singkat: **chat**, karena cepat.
+- Persetujuan atau keputusan formal: **email atau sistem resmi**, karena mudah ditelusuri.
+- Konflik interpersonal yang sensitif: **bicara langsung atau pertemuan privat**, supaya mudah klarifikasi.
+- Insiden operasional kritis: **kanal insiden, telepon, atau kanal darurat**, supaya respons cepat.
+- Pembagian tugas lintas tim: **rapat singkat plus catatan keputusan**, supaya pemahaman sama.
+
+## Eskalasi masalah
+Eskalasi adalah membawa masalah ke pihak yang punya kewenangan, kompetensi, atau sumber daya yang lebih sesuai. **Eskalasi bukan mengadu**, melainkan mekanisme pengendalian risiko.
+
+Kapan perlu eskalasi:
+- Keputusan di luar kewenanganmu (butuh persetujuan manajer atau pemilik anggaran).
+- Ada risiko besar pada tenggat, biaya, atau kualitas.
+- Ada risiko keamanan, keselamatan, atau kebocoran data.
+- Butuh keputusan lintas unit.
+- Upaya awal buntu atau masalah terus berulang.
+
+Empat level:
+1. **Penanganan mandiri**: masalah rutin dalam kewenanganmu.
+2. **Koordinasi dengan penanggung jawab** (ketua tim, tech lead, supervisor): butuh bantuan teknis atau penyesuaian tugas.
+3. **Keputusan manajerial** (manajer proyek, kepala unit): perubahan prioritas, sumber daya, ruang lingkup, atau komitmen ke klien.
+4. **Jalur khusus** (pimpinan, keamanan informasi, kepatuhan, HR): risiko serius, pelanggaran, konflik kepentingan, insiden keamanan.
+
+Level ini bukan tangga wajib. Insiden keamanan, keselamatan, atau pelanggaran serius langsung lewat jalur khusus tanpa menunggu.
+
+## Alur komunikasi dan hierarki
+- **Vertikal**: ke bawah (instruksi, target, kebijakan) dan ke atas (progres, permintaan keputusan, risiko).
+- **Horizontal**: antarpihak setara, misalnya dua ketua tim membagi sumber daya.
+- **Diagonal**: lintas unit dan tingkat, misalnya programmer dengan manajer pemasaran.
+
+Menghormati hierarki tidak berarti semua obrolan lewat rantai komando. Koordinasi langsung boleh, tapi keputusan yang mengubah prioritas, biaya, atau komitmen tetap butuh persetujuan pihak berwenang.
+
+## Matriks RACI
+- **R, Responsible**: yang mengerjakan tugas.
+- **A, Accountable**: penanggung jawab akhir atas hasil. Idealnya **hanya satu** per aktivitas.
+- **C, Consulted**: dimintai masukan sebelum keputusan.
+- **I, Informed**: diberi kabar soal progres atau hasil.
+
+## Langkah membuat matriks RACI
+1. Tulis daftar aktivitas di baris, misalnya menentukan kebutuhan, merancang antarmuka, implementasi, pengujian, menetapkan prioritas bisnis.
+2. Tulis peran di kolom: programmer, UI/UX, QA, Project Manager, Product Owner.
+3. Untuk tiap aktivitas, tentukan dulu siapa yang **R** (mengerjakan).
+4. Tentukan satu **A** (penanggung jawab akhir) sesuai kewenangan.
+5. Isi **C** untuk yang perlu dimintai masukan dan **I** untuk yang cukup diberi kabar.
+6. Periksa: setiap baris punya tepat satu A dan minimal satu R.
+
+Contoh: implementasi fitur dikerjakan programmer (R), Project Manager sebagai A, UI/UX dan QA sebagai C, Product Owner sebagai I. Pengujian fitur dikerjakan QA (R) dengan Project Manager sebagai A.`,
+    kartu: [
+      ["Lima prinsip psikologis komunikasi profesional?", "Regulasi emosi, perspective-taking, mendengarkan aktif, asertivitas, kesadaran hierarki dan psychological safety."],
+      ["Empat langkah kerangka komunikasi untuk klien dan atasan?", "Konteks, dampak, solusi, konfirmasi."],
+      ["Apakah perspective-taking berarti menyetujui semua permintaan klien?", "Tidak. Kita memahami kebutuhan dan urgensinya, tapi tidak menjanjikan hal yang tidak realistis."],
+      ["Empat penyebab komplain berkembang jadi konflik?", "Kesenjangan ekspektasi, persepsi ketidakadilan, respons defensif, tanggung jawab tidak jelas."],
+      ["Enam tahap menangani komplain?", "Dengarkan, akui dampak, klarifikasi, verifikasi, tawarkan solusi, tindak lanjuti."],
+      ["Apakah mengakui dampak sama dengan mengakui kesalahan?", "Tidak. Mengakui dampak berarti menunjukkan kita paham apa yang dirasakan, sebelum kesalahan terbukti."],
+      ["Lima prinsip etika chat profesional?", "Jelaskan konteks, ringkas tapi lengkap, sesuaikan urgensi dengan kanal, hormati jam kerja, jaga kerahasiaan."],
+      ["Kanal yang tepat untuk konflik interpersonal yang sensitif?", "Percakapan langsung atau pertemuan privat."],
+      ["Apa itu eskalasi masalah?", "Membawa masalah ke pihak yang punya kewenangan, kompetensi, atau sumber daya lebih sesuai. Bukan mengadu, tapi pengendalian risiko."],
+      ["Empat level eskalasi?", "Penanganan mandiri, koordinasi dengan penanggung jawab, keputusan manajerial, jalur khusus atau pimpinan berwenang."],
+      ["Kepanjangan RACI?", "Responsible, Accountable, Consulted, Informed."],
+      ["Berapa Accountable idealnya per aktivitas dalam RACI?", "Satu."]
+    ]
+  }
+  ]
+}
+];
+
+</script>
+<script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -450,7 +1337,23 @@ function mkCard(m){
   <div class="prog" title="${pct}% modul dipahami"><i style="width:${pct}%"></i></div>
   <small>${pct}% modul dipahami</small></button>`}
 
-const emptyMk=`<div class="empty"><b>Belum ada mata kuliah</b>Tambahkan matkul semester ini, atau mulai dari contoh matkul TPB ITB lalu ubah sesukamu.<div class="row" style="justify-content:center"><button type="button" class="pri" data-act="addMk">Tambah matkul</button><button type="button" data-act="contoh">Pakai contoh</button></div></div>`;
+const emptyMk=`<div class="empty"><b>Belum ada mata kuliah</b>Tambahkan matkul semester ini, atau mulai dari contoh matkul TPB ITB lalu ubah sesukamu.<div class="row" style="justify-content:center"><button type="button" class="pri" data-act="addMk">Tambah matkul</button><button type="button" data-act="contoh">Pakai contoh</button>${(window.PUSTAKA||[]).length?'<button type="button" data-go="matkul">Ambil dari pustaka</button>':''}</div></div>`;
+const PUS=window.PUSTAKA||[];
+function pusHtml(){
+ if(!PUS.length)return '';
+ return `<div class="sh"><h2>Pustaka materi</h2></div><p class="mut" style="margin:0">Materi yang sudah dirangkum lengkap dengan penjelasan, langkah pengerjaan, dan flashcard. Tambahkan sekali klik.</p><div class="pus">${PUS.map(p=>{const ada=!!S.matkul['p-'+p.id],nk=p.modul.reduce((s,m)=>s+m.kartu.length,0);
+  return `<div class="card pi"><div><b>${esc(p.nama)}</b><small>${esc([p.kode,p.sks?p.sks+' SKS':''].filter(Boolean).join(' · '))} · ${p.modul.length} modul · ${nk} kartu</small><small>${esc(p.dosen)}</small></div><button type="button" class="${ada?'':'pri'}" data-pus="${esc(p.id)}">${ada?'Perbarui materi':'Tambahkan ke matkul saya'}</button></div>`}).join('')}</div>`}
+function impor(pid){
+ const p=PUS.find(x=>x.id===pid);if(!p)return;
+ const w=[],set=(c,o)=>{S[c][o.id]=o;w.push([c,o])};
+ const mid='p-'+p.id,old=S.matkul[mid];
+ set('matkul',{...(old||{}),id:mid,nama:p.nama,kode:p.kode,sks:p.sks,dosen:p.dosen,warna:old?.warna||p.warna,t:old?.t||Date.now()});
+ p.modul.forEach((m,i)=>{const id=mid+'-'+m.id,o=S.modul[id];
+  set('modul',{vid:[],url:'',st:'belum',...(o||{}),id,mk:mid,judul:m.judul,ring:m.ring,isi:m.isi,t:i,u:o?.u||Date.now()-i});
+  m.kartu.forEach(([q,a],j)=>{const kid=id+'-k'+j,k=S.kartu[kid];set('kartu',{box:0,due:ymd(new Date()),...(k||{}),id:kid,mk:mid,q,a})})});
+ lsSave();render();
+ if(db)w.forEach(([c,o])=>db.doc(base+c+'/'+o.id).set(o).catch(fail));
+ toast(old?'Materi diperbarui. Status dan progres kartu tetap.':p.nama+' ditambahkan ('+p.modul.length+' modul)')}
 
 function modTable(list,showMk){
  if(!list.length)return `<div class="empty"><b>Belum ada modul</b>Simpan judul bab, link sumber, dan rangkuman dari modul yang kamu temukan.<button type="button" class="pri" data-act="addMd">Tambah modul</button></div>`;
@@ -508,6 +1411,7 @@ function render(){
  heat();
  // matkul view
  $('mgrid').innerHTML=mks().length?ml.map(mkCard).join('')+`<button type="button" class="add" data-act="addMk">+ Tambah matkul</button>`:emptyMk;
+ $('pus').innerHTML=pusHtml();
  const m=sel&&S.matkul[sel];
  $('mlist').hidden=!!m;$('mdet').hidden=!m;
  const md0=selMd&&S.modul[selMd];
@@ -616,6 +1520,7 @@ document.addEventListener('click',e=>{
  else if(d.back!==undefined){sel=null;selMd=null;render()}
  else if(d.go){location.hash=d.go}
  else if(d.act==='addMk')openMk();else if(d.act==='addMd')openMd();else if(d.act==='addKt')openKt();else if(d.act==='addTg')openTg();else if(d.act==='contoh')contoh();
+ else if(d.pus)impor(d.pus);
  else if(d.emk)openMk(S.matkul[d.emk]);
  else if(d.dmk){if(b.dataset.sure){mods(d.dmk).forEach(x=>del('modul',x.id));cards(d.dmk).forEach(x=>del('kartu',x.id));Object.values(S.tugas).filter(x=>x.mk===d.dmk).forEach(x=>del('tugas',x.id));del('matkul',d.dmk);sel=null;render();toast('Matkul dihapus')}else{b.dataset.sure=1;b.textContent='Yakin? Klik lagi';b.style.background='#FB5607'}}
  else if(d.emd)openMd(S.modul[d.emd]);
