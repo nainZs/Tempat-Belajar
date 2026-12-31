@@ -213,6 +213,7 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
 .vc b{font-size:15px;line-height:1.35}
 .vc small{color:var(--mut);font-size:13px}
 .vc:hover .th{background:var(--pu2)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.lc{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;background:var(--top);box-shadow:var(--sh),var(--shL);text-decoration:none;color:var(--ink);border-left:5px solid var(--or);transition:transform .2s}.lc small{color:var(--mut);font-size:14px;line-height:1.45}.lc span{margin-top:auto;color:var(--orT);font-weight:700;font-size:13px}.lc:hover{transform:translateY(-2px)}
 .toc{position:sticky;top:20px;display:flex;flex-direction:column;gap:6px}
 .toc button{justify-content:flex-start;text-align:left;box-shadow:none;background:transparent;font-weight:600;font-size:14px;min-height:40px;padding:6px 10px;display:flex;gap:8px;align-items:center;line-height:1.3}
 .toc button.on{background:var(--pan);box-shadow:var(--sh),var(--shL);color:var(--puT)}
@@ -1260,6 +1261,735 @@ Contoh: implementasi fitur dikerjakan programmer (R), Project Manager sebagai A,
     ]
   }
   ]
+},
+{
+  id: "siber",
+  nama: "Keamanan Siber",
+  kode: "Belajar mandiri",
+  sks: 0,
+  dosen: "Rangkuman dari CS50 Cybersecurity, Security+, OWASP, NIST",
+  warna: "oranye",
+  modul: [
+  {
+    id: "s1",
+    lab: [["CS50 Cybersecurity", "https://cs50.harvard.edu/cybersecurity/", "Kuliah dan soal latihan dari Harvard, gratis."], ["Cisco NetAcad: Introduction to Cybersecurity", "https://www.netacad.com/", "Kursus singkat gratis bersertifikat."], ["TryHackMe: jalur Pre Security", "https://tryhackme.com/path/outline/presecurity", "Paling cocok buat pemula. Dasar jaringan, web, dan Linux langsung di browser."]],
+    judul: "Dasar Keamanan Informasi",
+    url: "https://cs50.harvard.edu/cybersecurity/",
+    vid: [
+      ["CS50 Cybersecurity: kuliah lengkap (Harvard) (cari di YouTube)", "https://www.youtube.com/results?search_query=CS50+Cybersecurity+lecture"],
+      ["Professor Messer: CIA triad (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+CIA+triad"]
+    ],
+    ring: "Keamanan informasi menjaga tiga hal: kerahasiaan, integritas, dan ketersediaan (CIA). Bedakan ancaman, kerentanan, dan risiko, lalu lindungi sistem berlapis dengan hak akses seminimal mungkin.",
+    isi: `## Kenapa keamanan itu penting
+Hampir semua hal sekarang tersimpan digital: nilai kuliah, rekening, chat, foto, data pelanggan. Keamanan informasi adalah usaha menjaga data dan sistem itu tetap aman dari akses, perubahan, atau gangguan yang tidak sah.
+
+## Segitiga CIA
+- **Confidentiality (kerahasiaan)**: data hanya bisa dibaca orang yang berhak. Contoh pelindungnya enkripsi dan kontrol akses. Contoh pelanggaran: data mahasiswa bocor ke publik.
+- **Integrity (integritas)**: data tidak diubah tanpa izin dan bisa dipercaya keasliannya. Contoh pelindungnya hash dan tanda tangan digital. Contoh pelanggaran: nilai di database diubah diam-diam.
+- **Availability (ketersediaan)**: sistem dan data bisa diakses saat dibutuhkan. Contoh pelindungnya backup, server cadangan, dan perlindungan dari banjir trafik. Contoh pelanggaran: situs KRS mati saat hari pengisian.
+
+## Istilah dasar
+- **Aset**: sesuatu yang bernilai dan perlu dilindungi (data, server, akun, reputasi).
+- **Ancaman (threat)**: hal yang berpotensi merugikan, misalnya peretas, malware, karyawan ceroboh, atau bencana.
+- **Kerentanan (vulnerability)**: kelemahan yang bisa dimanfaatkan, misalnya software belum di-update atau password lemah.
+- **Eksploit**: cara atau kode yang memanfaatkan kerentanan.
+- **Risiko**: kemungkinan ancaman memanfaatkan kerentanan, dikalikan besarnya dampak.
+- **Kontrol**: tindakan pengaman untuk menurunkan risiko.
+
+## AAA: identitas dan akses
+- **Authentication**: membuktikan kamu siapa (password, sidik jari, kode OTP).
+- **Authorization**: menentukan kamu boleh melakukan apa (mahasiswa boleh melihat nilai, dosen boleh mengubahnya).
+- **Accounting**: mencatat apa yang dilakukan (log aktivitas) supaya bisa ditelusuri.
+
+## Prinsip desain keamanan
+- **Least privilege**: beri hak akses seminimal yang dibutuhkan untuk bekerja.
+- **Defense in depth**: pasang pengaman berlapis. Kalau satu lapis jebol, lapis lain masih menahan.
+- **Separation of duties**: tugas penting dibagi ke lebih dari satu orang supaya tidak ada yang bisa menyalahgunakan sendirian.
+- **Secure by default**: pengaturan awal sudah aman, bukan menunggu pengguna mengubahnya.
+- **Keamanan lewat kerahasiaan saja tidak cukup**: menyembunyikan cara kerja sistem bukan pengganti pengaman yang sebenarnya.
+
+## Tiga jenis kontrol
+- **Teknis**: firewall, enkripsi, antivirus, MFA.
+- **Administratif**: kebijakan password, pelatihan karyawan, prosedur.
+- **Fisik**: kunci ruang server, kartu akses, CCTV.
+
+## Langkah menganalisis soal kasus keamanan
+1. Tulis **aset** apa yang terancam.
+2. Tentukan aspek CIA mana yang terganggu (bisa lebih dari satu).
+3. Identifikasi **ancamannya** dan **kerentanan** yang dimanfaatkan.
+4. Perkirakan **risikonya**: seberapa mungkin terjadi dan seberapa besar dampaknya.
+5. Usulkan **kontrol** dari tiga jenis: teknis, administratif, fisik.
+6. Cek apakah usulanmu sudah menerapkan least privilege dan defense in depth.
+
+## Contoh
+Laptop staf TU berisi data nilai hilang di kafe. Asetnya data nilai. Aspek yang terganggu kerahasiaan (data bisa dibaca orang lain) dan ketersediaan (data hilang kalau tidak ada backup). Kerentanannya disk tidak dienkripsi dan tidak ada backup. Kontrolnya: enkripsi disk (teknis), kebijakan tidak membawa data sensitif ke luar kantor (administratif), backup rutin ke server kampus (teknis).
+
+## Latihan praktik
+1. Buka **CS50 Cybersecurity** dari bagian Tempat praktik, tonton kuliah pertama, lalu kerjakan soal latihannya.
+2. Ambil satu aplikasi yang sering kamu pakai, misalnya aplikasi kampus atau e-wallet. Tulis contoh pelanggaran **C**, **I**, dan **A** yang bisa terjadi di sana.
+3. Untuk tiap pelanggaran itu, tulis satu kontrol teknis, satu kontrol administratif, dan satu kontrol fisik.
+4. Daftar akun gratis di **TryHackMe**, buka path **Pre Security**, lalu selesaikan room pertamanya untuk pemanasan.
+5. Buat flashcard sendiri untuk istilah baru yang kamu temui.`,
+    kartu: [
+      ["Kepanjangan dan arti segitiga CIA?", "Confidentiality (hanya yang berhak bisa membaca), Integrity (data tidak diubah tanpa izin), Availability (bisa diakses saat dibutuhkan)."],
+      ["Beda ancaman, kerentanan, dan risiko?", "Ancaman: hal yang bisa merugikan. Kerentanan: kelemahan yang bisa dimanfaatkan. Risiko: kemungkinan ancaman memanfaatkan kerentanan dikali dampaknya."],
+      ["Situs KRS mati saat pengisian melanggar aspek CIA yang mana?", "Availability (ketersediaan)."],
+      ["Nilai di database diubah diam-diam melanggar aspek apa?", "Integrity (integritas)."],
+      ["Apa itu AAA?", "Authentication (membuktikan identitas), Authorization (menentukan hak), Accounting (mencatat aktivitas)."],
+      ["Prinsip least privilege?", "Beri hak akses seminimal yang dibutuhkan untuk menjalankan tugas."],
+      ["Prinsip defense in depth?", "Pengaman dipasang berlapis, jadi kalau satu lapis gagal masih ada lapis lain."],
+      ["Tiga jenis kontrol keamanan?", "Teknis, administratif, dan fisik."],
+      ["Beda authentication dan authorization?", "Authentication membuktikan siapa kamu. Authorization menentukan apa yang boleh kamu lakukan."]
+    ]
+  },
+  {
+    id: "s2",
+    lab: [["Google Phishing Quiz", "https://phishingquiz.withgoogle.com/", "Latihan membedakan email asli dan phishing."], ["Have I Been Pwned", "https://haveibeenpwned.com/", "Cek apakah emailmu pernah ikut bocor, lalu ganti password terkait."], ["TryHackMe: jalur Pre Security", "https://tryhackme.com/path/outline/presecurity", "Paling cocok buat pemula. Dasar jaringan, web, dan Linux langsung di browser."]],
+    judul: "Ancaman dan Serangan Umum",
+    url: "https://www.bssn.go.id/",
+    vid: [
+      ["Professor Messer: jenis malware (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+malware+types"],
+      ["Professor Messer: social engineering dan phishing (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+social+engineering+phishing"]
+    ],
+    ring: "Kenali jenis malware, rekayasa sosial seperti phishing, serangan terhadap password, serta serangan jaringan seperti man-in-the-middle dan DDoS. Tujuannya untuk mengenali dan bertahan, bukan untuk menyerang.",
+    isi: `## Kenapa perlu kenal serangan
+Kamu tidak bisa bertahan dari sesuatu yang tidak kamu kenali. Materi ini fokus pada **cara mengenali dan mencegah**. Mencoba serangan ke sistem orang lain tanpa izin itu melanggar hukum.
+
+## Jenis malware
+- **Virus**: menempel pada file lain dan menyebar saat file itu dijalankan.
+- **Worm**: menyebar sendiri lewat jaringan tanpa perlu dibuka pengguna.
+- **Trojan**: menyamar sebagai program berguna (misalnya "aplikasi crack") padahal berbahaya.
+- **Ransomware**: mengenkripsi file korban lalu meminta tebusan.
+- **Spyware dan keylogger**: diam-diam merekam aktivitas atau ketikan, termasuk password.
+- **Rootkit**: bersembunyi di level dalam sistem supaya sulit dideteksi.
+- **Botnet**: kumpulan perangkat terinfeksi yang dikendalikan dari jauh, sering dipakai untuk DDoS atau spam.
+
+## Rekayasa sosial (social engineering)
+Menyerang manusianya, bukan sistemnya, dengan memanfaatkan rasa percaya, takut, atau terburu-buru.
+- **Phishing**: email atau pesan palsu yang meniru pihak tepercaya untuk mencuri login atau data.
+- **Spear phishing**: phishing yang ditargetkan ke orang tertentu dengan detail personal.
+- **Smishing dan vishing**: phishing lewat SMS atau telepon.
+- **Pretexting**: mengarang cerita, misalnya mengaku petugas IT yang butuh kode OTP-mu.
+- **Tailgating**: ikut masuk ruangan terbatas di belakang orang yang punya akses.
+
+## Ciri pesan phishing
+- Membuat panik atau terburu-buru: "Akun diblokir dalam 1 jam!"
+- Alamat pengirim atau link sedikit berbeda dari aslinya (misalnya huruf diganti angka).
+- Meminta password, OTP, PIN, atau data kartu.
+- Lampiran tak terduga, terutama file .exe, .apk, atau dokumen yang meminta "enable macro".
+- Sapaan umum dan tata bahasa janggal.
+
+## Serangan terhadap password
+- **Brute force**: mencoba semua kombinasi.
+- **Dictionary attack**: mencoba daftar kata dan password populer.
+- **Credential stuffing**: memakai pasangan email-password bocor dari situs lain. Ini alasan **jangan pakai password yang sama di banyak situs**.
+
+## Serangan jaringan dan layanan
+- **Man-in-the-middle (MITM)**: penyerang berada di antara dua pihak dan menyadap atau mengubah komunikasi, sering terjadi di Wi-Fi publik tanpa enkripsi.
+- **DoS dan DDoS**: membanjiri layanan dengan trafik sampai tidak bisa melayani pengguna asli (menyerang availability).
+- **Zero-day**: kerentanan yang belum diketahui atau belum ada tambalannya.
+
+## Langkah merespons pesan mencurigakan
+1. **Jangan klik link atau buka lampiran.** Berhenti dulu, jangan terpancing rasa panik.
+2. Periksa alamat pengirim dan arahkan kursor ke link (tanpa klik) untuk melihat alamat aslinya.
+3. Verifikasi lewat jalur resmi: buka aplikasi atau situs resminya sendiri, atau telepon nomor resmi.
+4. **Jangan pernah berikan OTP, PIN, atau password**, siapa pun yang meminta.
+5. Laporkan ke tim IT atau pihak resmi, lalu hapus pesannya.
+6. Kalau terlanjur klik atau mengisi data: ganti password segera, aktifkan MFA, keluarkan sesi di perangkat lain, dan kabari bank atau admin terkait.
+
+## Langkah dasar melindungi perangkat
+1. Update sistem operasi dan aplikasi secara rutin.
+2. Pasang aplikasi hanya dari sumber resmi.
+3. Aktifkan antivirus atau perlindungan bawaan sistem.
+4. Backup file penting ke tempat terpisah (pertahanan utama melawan ransomware).
+5. Hindari login akun penting di Wi-Fi publik tanpa VPN atau HTTPS.
+
+## Latihan praktik
+1. Kerjakan **Google Phishing Quiz** sampai selesai. Untuk setiap soal yang salah, tulis ciri apa yang kamu lewatkan.
+2. Buka **Have I Been Pwned**, masukkan emailmu sendiri, dan lihat apakah pernah ikut bocor.
+3. Kalau ada kebocoran, ganti password akun itu dan akun lain yang memakai password sama, lalu aktifkan MFA.
+4. Cari satu email spam di folder spam-mu. Tanpa membuka link atau lampiran, tandai ciri phishing yang ada di sana.
+5. Di TryHackMe, lanjutkan path **Pre Security** ke bagian berikutnya.`,
+    kartu: [
+      ["Beda virus dan worm?", "Virus menempel di file dan menyebar saat file dijalankan. Worm menyebar sendiri lewat jaringan tanpa tindakan pengguna."],
+      ["Apa itu trojan?", "Malware yang menyamar sebagai program berguna."],
+      ["Apa itu ransomware dan pertahanan utamanya?", "Malware yang mengenkripsi file lalu meminta tebusan. Pertahanan utamanya backup terpisah dan update rutin."],
+      ["Apa itu phishing?", "Pesan palsu yang meniru pihak tepercaya untuk mencuri login atau data."],
+      ["Beda phishing dan spear phishing?", "Spear phishing ditargetkan ke orang tertentu dengan detail personal, phishing biasa disebar massal."],
+      ["Apa itu credential stuffing?", "Memakai pasangan email-password yang bocor dari satu situs untuk masuk ke situs lain."],
+      ["Apa itu serangan man-in-the-middle?", "Penyerang berada di antara dua pihak untuk menyadap atau mengubah komunikasi."],
+      ["DDoS menyerang aspek CIA yang mana?", "Availability (ketersediaan)."],
+      ["Apa itu zero-day?", "Kerentanan yang belum diketahui atau belum punya tambalan."],
+      ["Langkah pertama saat terlanjur mengisi password di situs phishing?", "Segera ganti password, aktifkan MFA, dan keluarkan sesi di perangkat lain."]
+    ]
+  },
+  {
+    id: "s3",
+    lab: [["CyberChef", "https://gchq.github.io/CyberChef/", "Alat di browser untuk mencoba encoding, hash, dan enkripsi."], ["picoCTF: picoGym", "https://play.picoctf.org/practice", "Soal CTF buat pemula, bisa dikerjakan kapan saja."], ["CS50 Cybersecurity", "https://cs50.harvard.edu/cybersecurity/", "Kuliah dan soal latihan dari Harvard, gratis."]],
+    judul: "Kriptografi Dasar",
+    url: "https://cs50.harvard.edu/cybersecurity/",
+    vid: [
+      ["Professor Messer: konsep kriptografi (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+cryptographic+concepts"],
+      ["Penjelasan enkripsi simetris vs asimetris (cari di YouTube)", "https://www.youtube.com/results?search_query=symmetric+vs+asymmetric+encryption+explained"]
+    ],
+    ring: "Enkripsi simetris memakai satu kunci, asimetris memakai pasangan kunci publik dan privat. Hash bukan enkripsi: sifatnya satu arah dan dipakai untuk integritas serta menyimpan password. HTTPS menggabungkan semuanya.",
+    isi: `## Istilah dasar
+- **Plaintext**: data asli yang bisa dibaca.
+- **Ciphertext**: data setelah dienkripsi, tidak bisa dibaca tanpa kunci.
+- **Enkripsi**: mengubah plaintext menjadi ciphertext. **Dekripsi** adalah kebalikannya.
+- **Kunci (key)**: nilai rahasia yang menentukan hasil enkripsi.
+- Algoritmanya boleh diketahui publik. Yang harus rahasia adalah **kuncinya**.
+
+## Enkripsi simetris
+- Satu kunci yang sama untuk enkripsi dan dekripsi.
+- Cepat, cocok untuk data besar. Contoh algoritma: **AES**.
+- Masalahnya: bagaimana membagikan kunci ke pihak lain dengan aman?
+
+## Enkripsi asimetris
+- Sepasang kunci: **kunci publik** (boleh disebar) dan **kunci privat** (hanya pemilik yang pegang).
+- Data dienkripsi dengan kunci publik penerima, hanya bisa dibuka dengan kunci privat penerima.
+- Lebih lambat, biasanya dipakai untuk bertukar kunci simetris dan untuk tanda tangan digital. Contoh: **RSA**, **ECC**.
+
+## Hash
+- Fungsi **satu arah**: mengubah data jadi "sidik jari" berukuran tetap, dan tidak bisa dikembalikan ke data asli.
+- Perubahan kecil pada data menghasilkan hash yang sangat berbeda.
+- Dipakai untuk **mengecek integritas** (file yang diunduh sama dengan aslinya) dan **menyimpan password**.
+- Contoh: SHA-256. MD5 dan SHA-1 sudah dianggap lemah untuk keamanan.
+- **Hash bukan enkripsi**, karena tidak ada kunci untuk membukanya kembali.
+
+## Menyimpan password dengan benar
+- Jangan simpan password dalam bentuk asli atau sekadar dienkripsi.
+- Simpan **hash** yang ditambah **salt** (nilai acak unik per pengguna), supaya dua password sama menghasilkan hash berbeda dan tabel tebakan siap pakai tidak berguna.
+- Gunakan algoritma yang sengaja lambat untuk password: **bcrypt**, **scrypt**, atau **Argon2**.
+
+## Tanda tangan digital
+1. Pengirim membuat hash dari pesan.
+2. Hash itu dienkripsi dengan **kunci privat pengirim**, hasilnya tanda tangan.
+3. Penerima membuka tanda tangan dengan **kunci publik pengirim** dan membandingkan dengan hash pesan yang diterima.
+4. Kalau cocok, terbukti pesan tidak diubah (integritas) dan memang dari pengirim itu (autentikasi, nirsangkal).
+
+## Sertifikat digital dan HTTPS
+- **Sertifikat** mengikat kunci publik dengan identitas situs, ditandatangani oleh **Certificate Authority (CA)** tepercaya.
+- **HTTPS** adalah HTTP yang diamankan dengan **TLS**. Saat terhubung, browser memeriksa sertifikat situs, lalu kedua pihak menyepakati kunci simetris lewat kriptografi asimetris, lalu data dikirim terenkripsi dengan kunci simetris itu.
+- Gembok di browser berarti koneksinya terenkripsi, **bukan jaminan situsnya jujur**. Situs phishing pun bisa punya HTTPS.
+
+## Langkah menjawab soal "pakai teknik apa?"
+1. Tentukan tujuannya: merahasiakan, membuktikan keaslian, atau mengecek perubahan?
+2. Merahasiakan data besar: enkripsi **simetris**.
+3. Berbagi kunci dengan pihak yang belum pernah bertemu: **asimetris**.
+4. Mengecek apakah file berubah: **hash**.
+5. Membuktikan pengirim dan keutuhan pesan: **tanda tangan digital**.
+6. Menyimpan password: **hash + salt** dengan algoritma lambat.
+
+## Tutorial CyberChef
+CyberChef berjalan di browser dan tidak perlu daftar.
+1. Buka **CyberChef**. Di kiri ada daftar operasi, di tengah ada "Recipe", di kanan ada Input dan Output.
+2. **Encoding bukan enkripsi:** ketik kalimat di Input, tarik operasi **To Base64** ke Recipe. Lalu ganti operasinya dengan **From Base64** dan tempel hasilnya. Teksnya kembali tanpa kunci apa pun.
+3. **Hash:** pakai operasi **SHA2** pada kalimat yang sama. Ubah satu huruf saja, lalu lihat hasil hash-nya berubah total.
+4. **Enkripsi simetris:** pakai operasi **AES Encrypt** dengan sebuah kunci. Coba **AES Decrypt** dengan kunci yang salah, lalu dengan kunci yang benar.
+5. Tulis kesimpulanmu: kapan memakai encoding, hash, dan enkripsi.
+
+## Latihan praktik
+1. Kerjakan tutorial CyberChef di atas.
+2. Di **picoGym**, filter kategori **Cryptography**, lalu kerjakan soal dengan poin paling kecil dulu.
+3. Buka situs mana pun lewat HTTPS, klik ikon gembok di browser, dan lihat siapa penerbit sertifikatnya (Certificate Authority).
+4. Jelaskan dengan kata-katamu sendiri kenapa password disimpan sebagai hash + salt, bukan dienkripsi.`,
+    kartu: [
+      ["Beda enkripsi simetris dan asimetris?", "Simetris memakai satu kunci yang sama. Asimetris memakai pasangan kunci publik dan privat."],
+      ["Contoh algoritma simetris dan asimetris?", "Simetris: AES. Asimetris: RSA atau ECC."],
+      ["Apakah hash sama dengan enkripsi?", "Tidak. Hash satu arah dan tidak punya kunci untuk mengembalikan data asli."],
+      ["Fungsi salt saat menyimpan password?", "Nilai acak unik per pengguna, supaya password sama menghasilkan hash berbeda dan tabel tebakan siap pakai tidak berguna."],
+      ["Algoritma yang disarankan untuk hash password?", "bcrypt, scrypt, atau Argon2."],
+      ["Tanda tangan digital dibuat dengan kunci apa?", "Kunci privat pengirim, lalu diverifikasi dengan kunci publik pengirim."],
+      ["Apa peran Certificate Authority?", "Menandatangani sertifikat yang mengikat kunci publik dengan identitas situs."],
+      ["Apakah gembok HTTPS berarti situsnya pasti aman?", "Tidak. Artinya hanya koneksinya terenkripsi. Situs phishing pun bisa memakai HTTPS."],
+      ["Teknik untuk mengecek apakah file unduhan berubah?", "Bandingkan hash file (misalnya SHA-256) dengan hash resmi."]
+    ]
+  },
+  {
+    id: "s4",
+    lab: [["Have I Been Pwned", "https://haveibeenpwned.com/", "Cek apakah emailmu pernah ikut bocor, lalu ganti password terkait."], ["CS50 Cybersecurity", "https://cs50.harvard.edu/cybersecurity/", "Kuliah dan soal latihan dari Harvard, gratis."], ["TryHackMe: jalur Pre Security", "https://tryhackme.com/path/outline/presecurity", "Paling cocok buat pemula. Dasar jaringan, web, dan Linux langsung di browser."]],
+    judul: "Autentikasi dan Manajemen Akses",
+    url: "https://cs50.harvard.edu/cybersecurity/",
+    vid: [
+      ["Professor Messer: multifactor authentication (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+multifactor+authentication"],
+      ["CS50 Cybersecurity: Securing Accounts (cari di YouTube)", "https://www.youtube.com/results?search_query=CS50+cybersecurity+securing+accounts"]
+    ],
+    ring: "Akun aman butuh password panjang dan unik (lebih mudah dengan password manager) plus MFA. Hak akses diatur dengan model seperti RBAC dan ditinjau berkala.",
+    isi: `## Tiga faktor autentikasi
+- **Sesuatu yang kamu tahu**: password, PIN.
+- **Sesuatu yang kamu punya**: HP dengan aplikasi authenticator, kunci keamanan fisik, kartu.
+- **Sesuatu yang melekat padamu**: sidik jari, wajah.
+
+**MFA (multi-factor authentication)** memakai dua faktor atau lebih dari **jenis berbeda**. Password ditambah PIN bukan MFA, karena keduanya "sesuatu yang kamu tahu".
+
+## Kekuatan jenis MFA (dari lemah ke kuat)
+1. Kode lewat SMS: lebih baik daripada tanpa MFA, tapi rentan diambil alih lewat SIM swap atau phishing.
+2. Aplikasi authenticator (kode berganti tiap 30 detik): lebih kuat.
+3. Kunci keamanan fisik atau **passkey**: paling tahan phishing karena terikat ke situs aslinya.
+
+## Password yang baik
+- **Panjang lebih penting daripada rumit.** Frasa beberapa kata acak lebih kuat dan mudah diingat.
+- **Unik per situs**, supaya satu kebocoran tidak membuka akun lain.
+- Jangan pakai info pribadi (tanggal lahir, nama hewan).
+- Cek apakah emailmu pernah bocor di layanan pemeriksa kebocoran resmi, lalu ganti password terkait.
+
+## Password manager
+Menyimpan semua password terenkripsi di balik satu master password. Kamu cukup mengingat satu password kuat, sementara aplikasi membuatkan password acak panjang untuk setiap situs. Bonusnya, password manager tidak akan mengisi otomatis di situs palsu yang alamatnya berbeda.
+
+## Model kontrol akses
+- **DAC (Discretionary)**: pemilik data menentukan siapa yang boleh mengakses, seperti berbagi file di Google Drive.
+- **MAC (Mandatory)**: akses ditentukan oleh label klasifikasi dari sistem (misalnya rahasia, sangat rahasia), umum di militer.
+- **RBAC (Role-Based)**: hak diberikan ke **peran**, lalu orang dimasukkan ke peran. Contoh: peran "dosen" boleh mengubah nilai, peran "mahasiswa" hanya melihat. Paling umum di perusahaan.
+- **ABAC (Attribute-Based)**: keputusan berdasarkan atribut, misalnya jabatan, lokasi, dan jam kerja.
+
+## Sesi dan token
+Setelah login, server memberi **token sesi** (biasanya di cookie) supaya kamu tidak login ulang terus. Kalau token dicuri, penyerang bisa masuk tanpa password. Karena itu sesi perlu kedaluwarsa, cookie diberi atribut aman, dan kamu sebaiknya keluar dari perangkat umum.
+
+## Langkah mengamankan akun pribadi
+1. Pasang password manager dan buat master password berupa frasa panjang.
+2. Ganti password akun terpenting dulu (email utama, bank, akun kampus) menjadi password unik.
+3. Aktifkan MFA, utamakan aplikasi authenticator atau passkey.
+4. Simpan **kode pemulihan** MFA di tempat aman.
+5. Tinjau perangkat dan aplikasi yang terhubung ke akunmu, cabut yang tidak dikenal.
+6. Ulangi untuk akun lain secara bertahap.
+
+## Langkah merancang hak akses di sebuah sistem
+1. Daftar semua **peran** (misalnya admin, dosen, mahasiswa, tamu).
+2. Daftar semua **aksi** penting (melihat, membuat, mengubah, menghapus) per jenis data.
+3. Isi tabel peran × aksi dengan prinsip **least privilege**.
+4. Pisahkan aksi berisiko tinggi (misalnya hapus data) ke peran khusus.
+5. Catat semua aksi penting di log.
+6. Jadwalkan **tinjauan akses** berkala dan cabut akses orang yang pindah atau keluar.
+
+## Latihan praktik
+1. Pasang aplikasi **password manager** pilihanmu, lalu buat master password berupa frasa 4 sampai 5 kata acak.
+2. Ganti password email utamamu menjadi password acak dari password manager.
+3. Aktifkan MFA dengan aplikasi authenticator di email utama, lalu simpan kode pemulihannya di tempat aman.
+4. Buka pengaturan keamanan akunmu dan cabut perangkat atau aplikasi yang tidak kamu kenal.
+5. Rancang tabel RBAC untuk sistem KRS: peran mahasiswa, dosen wali, admin akademik. Aksinya melihat jadwal, mengisi KRS, menyetujui KRS, dan mengubah data mata kuliah.`,
+    kartu: [
+      ["Tiga faktor autentikasi?", "Sesuatu yang kamu tahu, yang kamu punya, dan yang melekat padamu."],
+      ["Apakah password + PIN termasuk MFA?", "Bukan, karena keduanya faktor jenis yang sama (sesuatu yang kamu tahu)."],
+      ["Jenis MFA yang paling tahan phishing?", "Kunci keamanan fisik atau passkey."],
+      ["Kenapa kode MFA lewat SMS dianggap paling lemah?", "Rentan SIM swap dan bisa dipancing lewat phishing."],
+      ["Mana yang lebih penting: password panjang atau rumit?", "Panjang. Frasa beberapa kata acak lebih kuat dan mudah diingat."],
+      ["Keuntungan password manager?", "Cukup ingat satu master password, setiap situs dapat password acak unik, dan tidak mengisi otomatis di situs palsu."],
+      ["Apa itu RBAC?", "Role-Based Access Control: hak diberikan ke peran, lalu orang dimasukkan ke peran."],
+      ["Beda DAC dan MAC?", "DAC: pemilik data menentukan akses. MAC: akses ditentukan label klasifikasi dari sistem."],
+      ["Kenapa token sesi harus dilindungi?", "Token curian bisa dipakai masuk tanpa password."]
+    ]
+  },
+  {
+    id: "s5",
+    lab: [["TryHackMe: jalur Pre Security", "https://tryhackme.com/path/outline/presecurity", "Paling cocok buat pemula. Dasar jaringan, web, dan Linux langsung di browser."], ["OverTheWire: Bandit", "https://overthewire.org/wargames/bandit/", "Latihan perintah Linux berbentuk game, level demi level."], ["TryHackMe: daftar learning path", "https://tryhackme.com/paths", "Lanjutkan ke path Cyber Security 101 setelah Pre Security."]],
+    judul: "Keamanan Jaringan",
+    url: "https://tryhackme.com/",
+    vid: [
+      ["Professor Messer: firewall dan segmentasi jaringan (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+firewalls+network+segmentation"],
+      ["Professor Messer: IDS dan IPS (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+IDS+IPS"]
+    ],
+    ring: "Jaringan diamankan berlapis: firewall menyaring trafik, segmentasi membatasi penyebaran, VPN mengenkripsi koneksi, IDS/IPS mendeteksi serangan, dan Wi-Fi memakai WPA2/WPA3. Pahami dulu IP, port, dan protokol umum.",
+    isi: `## Dasar jaringan yang perlu dipahami
+- **Alamat IP**: alamat perangkat di jaringan. Alamat privat (misalnya 192.168.x.x) dipakai di jaringan lokal.
+- **Port**: "pintu" layanan di sebuah perangkat. Contoh umum: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 3389 Remote Desktop.
+- **TCP**: koneksi andal dengan jabat tangan dulu (web, email). **UDP**: cepat tanpa jaminan sampai (streaming, DNS, game).
+- **DNS**: menerjemahkan nama domain menjadi alamat IP.
+- Makin sedikit port yang terbuka ke internet, makin kecil **permukaan serangan**.
+
+## Firewall
+Menyaring trafik berdasarkan aturan, misalnya alamat, port, dan protokol.
+- Prinsip terbaik: **tolak semua secara default**, lalu buka hanya yang dibutuhkan.
+- **Firewall jaringan** melindungi satu jaringan. **Firewall host** melindungi satu perangkat.
+- **WAF (Web Application Firewall)** khusus menyaring serangan ke aplikasi web.
+
+## Segmentasi jaringan
+Membagi jaringan menjadi bagian terpisah (misalnya dengan VLAN), seperti jaringan tamu, jaringan staf, dan jaringan server. Kalau satu bagian terinfeksi, penyebarannya tertahan. **DMZ** adalah zona khusus untuk server yang harus bisa diakses publik, dipisahkan dari jaringan internal.
+
+## VPN
+Membuat terowongan terenkripsi antara perangkat dan jaringan tujuan. Berguna untuk akses jaringan kantor dari rumah dan melindungi trafik di Wi-Fi publik. VPN tidak membuatmu kebal phishing atau malware.
+
+## IDS dan IPS
+- **IDS (Intrusion Detection System)**: mendeteksi dan memberi peringatan, tidak memblokir.
+- **IPS (Intrusion Prevention System)**: mendeteksi dan langsung memblokir.
+- Cara deteksi: **berbasis tanda tangan** (mencocokkan pola serangan yang dikenal) dan **berbasis anomali** (mendeteksi perilaku yang tidak biasa).
+- **SIEM** mengumpulkan log dari banyak sistem untuk dianalisis di satu tempat.
+
+## Keamanan Wi-Fi
+- Pakai **WPA3**, atau minimal WPA2 dengan password panjang. WEP sudah lama tidak aman.
+- Ganti password bawaan router dan update firmware-nya.
+- Matikan WPS dan pisahkan jaringan tamu.
+
+## Zero Trust
+Jangan otomatis percaya perangkat hanya karena berada di dalam jaringan kantor. Setiap akses diverifikasi identitas, kondisi perangkat, dan haknya, setiap saat.
+
+## Langkah mengamankan jaringan rumah atau kos
+1. Ganti username dan password admin router bawaan.
+2. Update firmware router.
+3. Aktifkan WPA3 atau WPA2 dengan password Wi-Fi panjang.
+4. Matikan WPS dan akses admin router dari internet.
+5. Buat jaringan tamu untuk tamu dan perangkat IoT (CCTV, lampu pintar).
+6. Cek daftar perangkat terhubung secara berkala.
+
+## Langkah membaca aturan firewall di soal
+1. Baca aturan dari **atas ke bawah**. Aturan pertama yang cocok yang berlaku.
+2. Untuk setiap paket di soal, cocokkan sumber, tujuan, port, dan protokol.
+3. Kalau tidak ada aturan yang cocok, berlaku **aturan default** (biasanya tolak).
+4. Periksa apakah ada aturan yang terlalu longgar, misalnya mengizinkan semua alamat ke port 22 atau 3389.
+
+## Tutorial OverTheWire: Bandit
+1. Buka halaman **OverTheWire: Bandit** dan baca petunjuk Level 0.
+2. Buka terminal. Di Windows bisa pakai PowerShell, yang sudah punya perintah ssh.
+3. Masuk ke server latihan sesuai petunjuk Level 0: \`ssh bandit0@bandit.labs.overthewire.org -p 2220\`, dengan password \`bandit0\`.
+4. Baca soal tiap level di situsnya. Pakai perintah dasar seperti \`ls\`, \`cd\`, \`cat\`, dan \`file\` untuk mencari password level berikutnya.
+5. Catat password dan cara kamu menemukannya untuk setiap level, karena itu bekal untuk level berikutnya.
+6. Kalau buntu, baca bagian "Commands you may need" di halaman level itu, lalu pelajari perintahnya dengan \`man nama_perintah\`.
+
+## Latihan praktik
+1. Selesaikan **Bandit level 0 sampai 5**.
+2. Di **TryHackMe**, kerjakan bagian jaringan di path **Pre Security**.
+3. Buka halaman admin router di rumah atau kos (kalau kamu memang pengelolanya) dan periksa jenis keamanan Wi-Fi-nya, apakah WPA2 atau WPA3.
+4. Tulis aturan firewall sederhana untuk server web: izinkan port 80 dan 443 dari mana saja, izinkan port 22 hanya dari IP admin, dan tolak sisanya.`,
+    kartu: [
+      ["Port standar HTTP, HTTPS, SSH, dan DNS?", "HTTP 80, HTTPS 443, SSH 22, DNS 53."],
+      ["Beda TCP dan UDP?", "TCP andal dengan jabat tangan dan jaminan urutan. UDP cepat tanpa jaminan sampai."],
+      ["Prinsip terbaik konfigurasi firewall?", "Tolak semua secara default, buka hanya yang dibutuhkan."],
+      ["Apa itu DMZ?", "Zona jaringan untuk server yang diakses publik, terpisah dari jaringan internal."],
+      ["Beda IDS dan IPS?", "IDS mendeteksi dan memberi peringatan. IPS mendeteksi dan langsung memblokir."],
+      ["Dua cara deteksi IDS?", "Berbasis tanda tangan (pola dikenal) dan berbasis anomali (perilaku tidak biasa)."],
+      ["Fungsi SIEM?", "Mengumpulkan dan menganalisis log dari banyak sistem di satu tempat."],
+      ["Standar keamanan Wi-Fi yang disarankan?", "WPA3, atau minimal WPA2 dengan password panjang. WEP tidak aman."],
+      ["Inti konsep Zero Trust?", "Tidak otomatis memercayai perangkat di dalam jaringan. Setiap akses selalu diverifikasi."],
+      ["Manfaat segmentasi jaringan?", "Membatasi penyebaran serangan jika satu bagian jaringan terinfeksi."]
+    ]
+  },
+  {
+    id: "s6",
+    lab: [["PortSwigger Web Security Academy", "https://portswigger.net/web-security", "Gratis dan terbaik buat belajar keamanan web, lengkap dengan lab."], ["PortSwigger: SQL injection", "https://portswigger.net/web-security/sql-injection", "Materi dan lab SQL injection."], ["PortSwigger: Cross-site scripting", "https://portswigger.net/web-security/cross-site-scripting", "Materi dan lab XSS."], ["PortSwigger: Access control", "https://portswigger.net/web-security/access-control", "Materi dan lab broken access control."], ["OWASP Juice Shop", "https://owasp.org/www-project-juice-shop/", "Aplikasi yang sengaja dibuat rentan. Jalankan di komputermu sendiri."]],
+    judul: "Keamanan Aplikasi Web (OWASP Top 10)",
+    url: "https://owasp.org/Top10/",
+    vid: [
+      ["OWASP Top 10 dijelaskan (cari di YouTube)", "https://www.youtube.com/results?search_query=OWASP+Top+10+explained"],
+      ["PortSwigger Web Security Academy: SQL injection (cari di YouTube)", "https://www.youtube.com/results?search_query=portswigger+web+security+academy+SQL+injection"]
+    ],
+    ring: "OWASP Top 10 adalah daftar risiko keamanan aplikasi web paling umum. Kunci pencegahannya: jangan pernah percaya input pengguna, periksa hak akses di server, pakai query berparameter, dan rutin memperbarui komponen.",
+    isi: `## Apa itu OWASP Top 10
+OWASP (Open Worldwide Application Security Project) adalah komunitas terbuka yang menerbitkan daftar 10 risiko keamanan aplikasi web paling penting. Daftar ini jadi acuan umum di kuliah, wawancara kerja, dan audit. Daftar di bawah ini edisi 2021. Cek situs OWASP untuk edisi terbaru, karena urutannya bisa berubah.
+
+## Daftar OWASP Top 10 (2021)
+1. **Broken Access Control**: pengguna bisa mengakses data atau fungsi yang bukan haknya, misalnya mengganti angka di URL lalu melihat data orang lain.
+2. **Cryptographic Failures**: data sensitif tidak dienkripsi atau memakai algoritma lemah.
+3. **Injection**: input pengguna ikut dijalankan sebagai perintah, misalnya SQL injection dan XSS.
+4. **Insecure Design**: kelemahan sejak rancangan, misalnya reset password tanpa verifikasi yang layak.
+5. **Security Misconfiguration**: pengaturan tidak aman, misalnya akun default aktif atau pesan error membocorkan detail sistem.
+6. **Vulnerable and Outdated Components**: memakai library atau framework lama yang punya celah dikenal.
+7. **Identification and Authentication Failures**: login lemah, misalnya tidak ada batas percobaan atau sesi tidak kedaluwarsa.
+8. **Software and Data Integrity Failures**: update atau data diterima tanpa verifikasi keaslian.
+9. **Security Logging and Monitoring Failures**: serangan tidak tercatat atau tidak diperhatikan.
+10. **Server-Side Request Forgery (SSRF)**: server bisa dipaksa mengirim permintaan ke alamat yang dipilih penyerang.
+
+## Injection lebih dalam
+- **SQL injection** terjadi saat input digabung langsung ke query, sehingga input bisa mengubah arti query.
+- Pencegahan: **query berparameter (prepared statement)**, validasi input, dan akun database dengan hak minimal.
+- **XSS (Cross-Site Scripting)**: input berisi script ditampilkan ke pengguna lain lalu ikut dijalankan di browser mereka.
+- Pencegahan XSS: **escape atau encode output** sesuai konteksnya, gunakan framework yang otomatis melakukan escape, dan pasang Content Security Policy.
+
+## Broken access control lebih dalam
+- Menyembunyikan tombol di tampilan **bukan** kontrol akses.
+- Setiap permintaan ke server harus dicek: "Apakah pengguna ini boleh mengakses data **ini**?"
+- Tolak secara default, lalu izinkan sesuai peran.
+
+## Prinsip utama pengembang
+- **Jangan pernah percaya input dari pengguna**, termasuk dari form, URL, cookie, dan header.
+- **Validasi di server**, bukan hanya di browser.
+- Simpan password dengan hash yang kuat, kirim data lewat HTTPS.
+- Perbarui dependensi secara rutin dan pantau peringatan keamanannya.
+- Tampilkan pesan error yang umum ke pengguna, simpan detailnya di log.
+
+## Langkah menganalisis celah pada soal atau kode
+1. Temukan **di mana input pengguna masuk**.
+2. Telusuri ke mana input itu mengalir: ke query database, ke halaman HTML, ke perintah sistem, atau ke permintaan jaringan?
+3. Tentukan kategori OWASP-nya.
+4. Jelaskan dampaknya dengan kerangka CIA.
+5. Usulkan perbaikan spesifik, misalnya query berparameter, escape output, atau pemeriksaan hak akses di server.
+
+## Tempat latihan yang legal
+- **PortSwigger Web Security Academy**: materi dan lab gratis untuk setiap jenis celah.
+- **OWASP Juice Shop**: aplikasi yang sengaja dibuat rentan untuk dijalankan di komputer sendiri.
+- Jangan pernah menguji celah di situs orang lain tanpa izin tertulis.
+
+## Tutorial PortSwigger Web Security Academy
+1. Buka **PortSwigger Web Security Academy** dan daftar akun gratis.
+2. Pilih topik **SQL injection**. Baca materinya dari atas sampai contoh serangannya.
+3. Kerjakan lab level **Apprentice** dulu. Lab itu adalah situs khusus yang sengaja dibuat rentan, jadi legal untuk diuji.
+4. Klik **Access the lab**, lalu ikuti tujuan lab-nya. Lab selesai saat muncul tulisan "Solved".
+5. Kalau buntu, baca bagian **Solution** di halaman lab, lalu coba lagi tanpa melihat jawabannya.
+6. Setelah berhasil, tulis cara mencegahnya dalam kode, misalnya dengan query berparameter.
+7. Ulangi dengan topik **Cross-site scripting** dan **Access control**.
+8. Belakangan, pasang **Burp Suite Community Edition** (gratis dari PortSwigger) untuk mengamati permintaan HTTP. Banyak lab lanjutan butuh alat ini.
+
+## Tutorial OWASP Juice Shop
+1. Buka halaman **OWASP Juice Shop** dan ikuti petunjuk instalasinya. Cara paling mudah biasanya lewat Docker atau Node.js.
+2. Jalankan di komputermu sendiri, lalu buka alamat lokalnya di browser.
+3. Cari halaman **Score Board** yang tersembunyi. Menemukannya adalah tantangan pertama.
+4. Kerjakan tantangan bintang 1 dulu, lalu naik bertahap.
+
+## Latihan praktik
+1. Selesaikan minimal satu lab Apprentice di SQL injection, XSS, dan access control.
+2. Untuk setiap lab, tulis kategori OWASP Top 10-nya, dampaknya menurut CIA, dan cara memperbaikinya.
+3. Kalau kamu pernah membuat aplikasi web, periksa kodenya. Apakah query database sudah berparameter? Apakah hak akses dicek di server?`,
+    kartu: [
+      ["Apa itu OWASP Top 10?", "Daftar 10 risiko keamanan aplikasi web paling penting dari komunitas OWASP."],
+      ["Peringkat 1 OWASP Top 10 (2021)?", "Broken Access Control."],
+      ["Cara utama mencegah SQL injection?", "Query berparameter (prepared statement), ditambah validasi input dan akun database berhak minimal."],
+      ["Apa itu XSS?", "Script dari input pengguna ditampilkan dan dijalankan di browser pengguna lain."],
+      ["Cara mencegah XSS?", "Escape atau encode output sesuai konteks, pakai framework yang otomatis escape, dan Content Security Policy."],
+      ["Apakah menyembunyikan tombol admin termasuk kontrol akses?", "Bukan. Hak akses harus dicek di server pada setiap permintaan."],
+      ["Contoh Security Misconfiguration?", "Akun default masih aktif, atau pesan error membocorkan detail sistem."],
+      ["Apa itu SSRF?", "Server dipaksa mengirim permintaan ke alamat yang dipilih penyerang."],
+      ["Prinsip utama soal input pengguna?", "Jangan pernah percaya input pengguna, dan validasi di server."],
+      ["Tempat latihan keamanan web yang legal?", "PortSwigger Web Security Academy dan OWASP Juice Shop di komputer sendiri."]
+    ]
+  },
+  {
+    id: "s7",
+    lab: [["NIST Cybersecurity Framework", "https://www.nist.gov/cyberframework", "Dokumen resmi CSF 2.0."], ["Cisco NetAcad: Introduction to Cybersecurity", "https://www.netacad.com/", "Kursus singkat gratis bersertifikat."]],
+    judul: "Manajemen Risiko dan NIST CSF",
+    url: "https://www.nist.gov/cyberframework",
+    vid: [
+      ["NIST Cybersecurity Framework 2.0 dijelaskan (cari di YouTube)", "https://www.youtube.com/results?search_query=NIST+Cybersecurity+Framework+2.0+explained"],
+      ["Professor Messer: risk management (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+risk+management"]
+    ],
+    ring: "Risiko dihitung dari kemungkinan dan dampak, lalu ditangani dengan empat cara: hindari, kurangi, alihkan, atau terima. NIST CSF 2.0 punya enam fungsi: Govern, Identify, Protect, Detect, Respond, Recover.",
+    isi: `## Kenapa manajemen risiko
+Tidak ada sistem yang 100% aman dan anggaran selalu terbatas. Manajemen risiko membantu memutuskan **mana yang dilindungi lebih dulu** dan seberapa banyak usaha yang layak dikeluarkan.
+
+## Menilai risiko
+- **Risiko = kemungkinan × dampak.**
+- **Kualitatif**: memakai skala rendah, sedang, tinggi, lalu dipetakan di **matriks risiko**.
+- **Kuantitatif**: memakai angka uang, misalnya perkiraan kerugian per kejadian dikali frekuensi per tahun.
+
+## Empat cara menangani risiko
+- **Hindari (avoid)**: berhenti melakukan aktivitas berisiko, misalnya tidak lagi menyimpan data kartu pelanggan.
+- **Kurangi (mitigate)**: pasang kontrol, misalnya MFA, backup, atau patch.
+- **Alihkan (transfer)**: pindahkan dampak finansial ke pihak lain, misalnya asuransi siber atau layanan pihak ketiga.
+- **Terima (accept)**: sadar dan menerima risiko karena biaya kontrolnya lebih besar dari dampaknya. Harus diputuskan dan dicatat oleh pihak berwenang.
+
+Risiko yang tersisa setelah kontrol dipasang disebut **risiko residual**.
+
+## NIST Cybersecurity Framework (CSF) 2.0
+Kerangka dari NIST (Amerika Serikat) yang banyak dipakai organisasi di dunia untuk mengelola risiko siber. Enam fungsinya:
+1. **Govern (tata kelola)**: strategi, kebijakan, peran, dan tanggung jawab keamanan. Fungsi ini baru ditambahkan di versi 2.0.
+2. **Identify (identifikasi)**: kenali aset, data, dan risikonya.
+3. **Protect (lindungi)**: kontrol akses, pelatihan, enkripsi, backup.
+4. **Detect (deteksi)**: pemantauan dan deteksi kejadian keamanan.
+5. **Respond (tanggapi)**: tindakan saat insiden terjadi.
+6. **Recover (pulihkan)**: memulihkan layanan dan belajar dari kejadian.
+
+## Standar dan regulasi terkait
+- **ISO/IEC 27001**: standar internasional sistem manajemen keamanan informasi, bisa disertifikasi.
+- **UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)**: aturan Indonesia tentang pengelolaan data pribadi, termasuk kewajiban memberi tahu bila terjadi kebocoran.
+- Kamu tidak perlu menghafal isi pasalnya. Pahami bahwa organisasi wajib melindungi data pribadi dan bertanggung jawab saat lalai.
+
+## Langkah membuat penilaian risiko sederhana
+1. **Daftar aset** penting (misalnya database mahasiswa, server web, laptop staf).
+2. Untuk setiap aset, tulis **ancaman** dan **kerentanan** yang relevan.
+3. Beri nilai **kemungkinan** dan **dampak** (misalnya 1 sampai 5).
+4. Kalikan untuk mendapat **skor risiko**, lalu urutkan dari yang tertinggi.
+5. Tentukan **penanganan** untuk setiap risiko: hindari, kurangi, alihkan, atau terima.
+6. Tetapkan **pemilik risiko**, kontrol yang dipasang, dan tenggatnya.
+7. Tinjau ulang secara berkala, karena risiko berubah.
+
+## Contoh
+Aset: database nilai. Ancaman: ransomware. Kemungkinan 3, dampak 5, skor 15 (tinggi). Penanganan: kurangi, dengan backup harian yang terpisah dan diuji pemulihannya, patch rutin, serta MFA untuk admin. Pemiliknya kepala unit IT.
+
+## Latihan praktik
+1. Buka halaman **NIST Cybersecurity Framework** dan baca ringkasan enam fungsinya.
+2. Buat penilaian risiko untuk laptop dan akun-akunmu sendiri: tulis 5 aset, ancamannya, skor kemungkinan × dampak, dan penanganannya.
+3. Petakan kebiasaan keamananmu ke enam fungsi CSF. Contohnya: backup masuk Protect dan Recover, sedangkan notifikasi login masuk Detect.
+4. Tulis satu risiko yang kamu putuskan untuk **diterima**, beserta alasannya.`,
+    kartu: [
+      ["Rumus sederhana risiko?", "Risiko = kemungkinan × dampak."],
+      ["Empat cara menangani risiko?", "Hindari, kurangi, alihkan, terima."],
+      ["Contoh mengalihkan (transfer) risiko?", "Membeli asuransi siber atau memakai layanan pihak ketiga."],
+      ["Apa itu risiko residual?", "Risiko yang tersisa setelah kontrol dipasang."],
+      ["Enam fungsi NIST CSF 2.0?", "Govern, Identify, Protect, Detect, Respond, Recover."],
+      ["Fungsi yang baru ditambahkan di NIST CSF 2.0?", "Govern (tata kelola)."],
+      ["Apa itu ISO/IEC 27001?", "Standar internasional sistem manajemen keamanan informasi yang bisa disertifikasi."],
+      ["UU Indonesia tentang data pribadi?", "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)."],
+      ["Beda penilaian risiko kualitatif dan kuantitatif?", "Kualitatif memakai skala seperti rendah-sedang-tinggi. Kuantitatif memakai angka kerugian uang."]
+    ]
+  },
+  {
+    id: "s8",
+    lab: [["TryHackMe: jalur Pre Security", "https://tryhackme.com/path/outline/presecurity", "Paling cocok buat pemula. Dasar jaringan, web, dan Linux langsung di browser."], ["Hack The Box Academy", "https://academy.hackthebox.com/", "Lebih menantang, cocok setelah dasarnya kuat."], ["picoCTF: picoGym", "https://play.picoctf.org/practice", "Soal CTF buat pemula, bisa dikerjakan kapan saja."]],
+    judul: "Respons Insiden dan Etika",
+    url: "https://www.bssn.go.id/",
+    vid: [
+      ["Professor Messer: incident response process (cari di YouTube)", "https://www.youtube.com/results?search_query=professor+messer+incident+response+process"],
+      ["Penjelasan responsible disclosure (cari di YouTube)", "https://www.youtube.com/results?search_query=responsible+disclosure+bug+bounty+explained"]
+    ],
+    ring: "Respons insiden mengikuti siklus: persiapan, deteksi dan analisis, penahanan-pemberantasan-pemulihan, lalu evaluasi pasca-insiden. Profesional keamanan hanya menguji dengan izin dan melaporkan celah secara bertanggung jawab.",
+    isi: `## Apa itu insiden keamanan
+Kejadian yang mengancam kerahasiaan, integritas, atau ketersediaan sistem dan data. Contohnya akun diambil alih, malware menyebar, data bocor, atau situs dibobol.
+
+## Siklus respons insiden (NIST)
+1. **Persiapan**: rencana respons, tim, kontak darurat, backup, alat, dan latihan.
+2. **Deteksi dan analisis**: mengenali tanda-tanda insiden, memastikan itu benar insiden, menilai cakupan dan tingkat keparahannya.
+3. **Penahanan, pemberantasan, dan pemulihan**: hentikan penyebaran, buang penyebabnya, lalu pulihkan layanan dengan aman.
+4. **Kegiatan pasca-insiden**: evaluasi apa yang terjadi dan perbaikan apa yang dibutuhkan, tanpa mencari kambing hitam.
+
+## Prinsip penting saat insiden
+- **Jangan panik dan jangan langsung mematikan atau menghapus semuanya.** Bukti bisa hilang.
+- **Catat semuanya**: waktu, apa yang dilihat, apa yang dilakukan, oleh siapa.
+- **Simpan bukti** (log, salinan file) dan jaga **chain of custody** bila mungkin dipakai secara hukum.
+- **Komunikasi lewat jalur resmi**: lapor ke tim IT atau keamanan, dan jangan umbar detailnya di grup umum.
+- Hal ini sejalan dengan materi eskalasi dan SBAR di matkul Komunikasi Interpersonal.
+
+## Langkah saat akunmu diretas
+1. Coba masuk dan **ganti password** segera. Kalau tidak bisa, pakai fitur pemulihan resmi.
+2. **Keluarkan semua sesi** di perangkat lain.
+3. Aktifkan atau atur ulang **MFA**.
+4. Periksa email pemulihan, nomor HP, aturan penerusan email, dan aplikasi terhubung. Hapus yang tidak dikenal.
+5. Ganti password di situs lain yang memakai password sama.
+6. Kabari kontakmu kalau akunmu dipakai mengirim pesan penipuan.
+7. Laporkan ke penyedia layanan, dan ke bank bila menyangkut keuangan.
+
+## Langkah melaporkan insiden di organisasi (format SBAR)
+1. **Situation**: apa yang terjadi dan kapan. "Pukul 09.10 beberapa staf menerima email phishing berisi link login palsu."
+2. **Background**: konteks. "Dua orang sudah mengisi password di link itu."
+3. **Assessment**: dampak dan risikonya. "Dua akun kemungkinan sudah diketahui penyerang."
+4. **Recommendation**: tindakan. "Reset password kedua akun, paksa logout semua sesi, blokir domain pengirim, dan kirim peringatan ke seluruh staf."
+
+## Etika dan hukum
+- **Hanya uji sistem yang kamu miliki atau yang memberimu izin tertulis.** Mengakses sistem orang lain tanpa izin diatur sebagai pelanggaran di **UU ITE** (Informasi dan Transaksi Elektronik), walaupun niatnya "cuma mencoba".
+- **Etika peretas etis**: punya izin, patuhi ruang lingkup, jangan merusak atau mencuri data, laporkan temuan, dan jaga kerahasiaan.
+- **Responsible disclosure**: kalau menemukan celah, laporkan secara privat ke pemilik sistem dan beri waktu untuk memperbaikinya sebelum dipublikasikan.
+- **Bug bounty**: program resmi yang memberi imbalan untuk laporan celah, dengan aturan main yang jelas.
+- Lindungi data pribadi orang lain yang tidak sengaja kamu lihat saat bekerja.
+
+## Jalur karier keamanan siber
+- **SOC Analyst**: memantau dan menanggapi peringatan keamanan. Sering jadi pintu masuk karier.
+- **Penetration Tester**: menguji keamanan sistem dengan izin.
+- **Security Engineer**: membangun dan mengonfigurasi pengamanan.
+- **GRC (Governance, Risk, Compliance)**: kebijakan, risiko, dan kepatuhan standar.
+- **Incident Responder dan Digital Forensics**: menangani dan menyelidiki insiden.
+
+## Tutorial Hack The Box Academy
+Ambil ini setelah dasar dari TryHackMe cukup kuat.
+1. Buka **Hack The Box Academy** dan daftar akun gratis.
+2. Pilih modul dasar yang gratis, misalnya pengenalan Linux, jaringan, atau web.
+3. Baca materinya, lalu jawab pertanyaan di akhir setiap bagian. Sebagian bagian menyediakan mesin target khusus untuk latihan.
+4. Setelah beberapa modul, coba mesin latihan level paling mudah di **Hack The Box**.
+5. Ikuti aturan platformnya: serang hanya mesin target yang disediakan, jangan yang lain.
+
+## Latihan praktik
+1. Buat rencana respons insiden satu halaman untuk akun-akunmu: siapa yang dihubungi, langkah pemulihan, dan di mana kode pemulihan disimpan.
+2. Latih menulis laporan insiden pura-pura dengan format **SBAR**, misalnya untuk kasus email phishing di kantor.
+3. Di **picoGym**, kerjakan soal kategori **Forensics** paling mudah untuk merasakan cara mencari jejak.
+4. Baca kebijakan bug bounty atau responsible disclosure dari satu perusahaan besar. Tulis apa saja yang boleh dan tidak boleh dilakukan.`,
+    kartu: [
+      ["Empat tahap siklus respons insiden NIST?", "Persiapan; deteksi dan analisis; penahanan, pemberantasan, dan pemulihan; kegiatan pasca-insiden."],
+      ["Kenapa tidak boleh langsung menghapus semuanya saat insiden?", "Bukti penting bisa hilang dan penyebabnya jadi sulit diketahui."],
+      ["Apa itu chain of custody?", "Catatan siapa memegang dan menangani bukti dan kapan, supaya bukti bisa dipercaya secara hukum."],
+      ["Langkah pertama saat akunmu diretas?", "Ganti password, keluarkan semua sesi, lalu atur ulang MFA."],
+      ["Syarat utama melakukan pengujian keamanan?", "Punya izin tertulis dari pemilik sistem dan mematuhi ruang lingkupnya."],
+      ["UU Indonesia yang mengatur akses ilegal ke sistem elektronik?", "UU ITE (Informasi dan Transaksi Elektronik)."],
+      ["Apa itu responsible disclosure?", "Melaporkan celah secara privat ke pemilik sistem dan memberi waktu perbaikan sebelum dipublikasikan."],
+      ["Apa itu bug bounty?", "Program resmi yang memberi imbalan untuk laporan celah keamanan, dengan aturan main yang jelas."],
+      ["Peran SOC Analyst?", "Memantau dan menanggapi peringatan keamanan, sering jadi pintu masuk karier."]
+    ]
+  },
+  {
+    id: "s9",
+    lab: [["TryHackMe: jalur Pre Security", "https://tryhackme.com/path/outline/presecurity", "Paling cocok buat pemula. Dasar jaringan, web, dan Linux langsung di browser."], ["TryHackMe: daftar learning path", "https://tryhackme.com/paths", "Lanjutkan ke path Cyber Security 101 setelah Pre Security."], ["PortSwigger Web Security Academy", "https://portswigger.net/web-security", "Gratis dan terbaik buat belajar keamanan web, lengkap dengan lab."], ["Hack The Box Academy", "https://academy.hackthebox.com/", "Lebih menantang, cocok setelah dasarnya kuat."], ["Hack The Box", "https://www.hackthebox.com/", "Mesin latihan yang lebih menantang. Ambil setelah TryHackMe."], ["picoCTF: picoGym", "https://play.picoctf.org/practice", "Soal CTF buat pemula, bisa dikerjakan kapan saja."], ["OverTheWire: Bandit", "https://overthewire.org/wargames/bandit/", "Latihan perintah Linux berbentuk game, level demi level."], ["OWASP Juice Shop", "https://owasp.org/www-project-juice-shop/", "Aplikasi yang sengaja dibuat rentan. Jalankan di komputermu sendiri."]],
+    judul: "Peta Belajar dan Latihan Praktik",
+    url: "https://overthewire.org/wargames/bandit/",
+    vid: [
+      ["TryHackMe: jalur Pre Security (cari di YouTube)", "https://www.youtube.com/results?search_query=tryhackme+pre+security+path"],
+      ["OverTheWire Bandit untuk pemula (cari di YouTube)", "https://www.youtube.com/results?search_query=overthewire+bandit+beginner"],
+      ["picoCTF untuk pemula (cari di YouTube)", "https://www.youtube.com/results?search_query=picoCTF+beginner"]
+    ],
+    ring: "Belajar keamanan paling efektif lewat praktik di lab legal. Urutannya: Linux dan jaringan, konsep keamanan, keamanan web, lalu CTF. Catat setiap latihan sebagai write-up.",
+    isi: `## Urutan belajar yang disarankan
+1. **Konsep dasar**: modul 1 sampai 8 di matkul ini, ditambah kuliah **CS50 Cybersecurity**.
+2. **Linux dasar**: navigasi folder, izin file, dan perintah dasar. Latihannya di **OverTheWire: Bandit**.
+3. **Jaringan dasar**: IP, port, DNS, HTTP. Latihannya di **TryHackMe, jalur Pre Security**.
+4. **Konsep keamanan standar industri**: video **Professor Messer Security+** (gratis di YouTube).
+5. **Keamanan web**: **PortSwigger Web Security Academy**.
+6. **Tantangan campuran**: soal CTF di **picoCTF** dan jalur **TryHackMe Cyber Security 101**.
+
+## Sumber gratis yang dipakai
+- **CS50 Cybersecurity (Harvard)**: kuliah video konsep keamanan untuk pemula.
+- **Cisco Networking Academy, Introduction to Cybersecurity**: kursus singkat bersertifikat.
+- **Professor Messer**: video lengkap materi Security+.
+- **OverTheWire**: wargame Linux bertahap.
+- **TryHackMe**: lab di browser dengan panduan (sebagian gratis).
+- **picoCTF (Carnegie Mellon)**: soal CTF untuk pelajar.
+- **PortSwigger Web Security Academy**: materi dan lab keamanan web.
+- **OWASP**: Top 10 dan panduan pengembangan aman.
+- **BSSN**: literasi keamanan siber berbahasa Indonesia.
+
+## Apa itu CTF
+Capture The Flag adalah kompetisi atau latihan memecahkan soal keamanan untuk mendapat "flag", yaitu teks rahasia sebagai bukti. Kategori umumnya: web, kriptografi, forensik, reverse engineering, binary exploitation, dan OSINT. CTF dibuat khusus untuk diserang, jadi **legal** selama mengikuti aturannya.
+
+## Langkah menyiapkan lab sendiri dengan aman
+1. Pasang aplikasi mesin virtual (misalnya VirtualBox) di laptopmu.
+2. Buat mesin virtual Linux untuk latihan.
+3. Jalankan aplikasi yang sengaja rentan (misalnya OWASP Juice Shop) **hanya di jaringan lokal** atau di dalam mesin virtual.
+4. Jangan arahkan alat pemindai ke alamat yang bukan milikmu.
+5. Simpan snapshot mesin virtual supaya bisa kembali ke kondisi bersih.
+
+## Langkah mengerjakan satu soal CTF
+1. Baca soal dan petunjuknya. Tentukan kategorinya.
+2. Kumpulkan informasi: file apa yang diberikan, layanan apa yang berjalan, petunjuk apa yang tersirat.
+3. Coba pendekatan paling sederhana dulu sebelum yang rumit.
+4. Kalau buntu lebih dari 30 sampai 60 menit, baca petunjuk atau pelajari konsep yang terkait, lalu coba lagi.
+5. Setelah berhasil, tulis **write-up**: soalnya, langkahmu, konsep yang dipelajari, dan cara mencegah celah itu di dunia nyata.
+
+## Kebiasaan belajar
+- Latihan sedikit tapi rutin, misalnya 30 menit sehari dengan timer pomodoro di aplikasi ini.
+- Buat flashcard sendiri untuk istilah baru.
+- Ikuti berita keamanan untuk melihat contoh kasus nyata.
+- Fokus memahami **kenapa** sebuah celah terjadi dan **bagaimana mencegahnya**, bukan sekadar menghafal alat.
+
+## Tutorial TryHackMe
+1. Buka **TryHackMe** dan daftar akun gratis.
+2. Masuk ke path **Pre Security**. Kerjakan berurutan, karena setiap room menjadi dasar room berikutnya.
+3. Di setiap room, baca materinya dan jawab pertanyaan di setiap task. Kalau ada tombol **Start Machine**, mesin latihannya bisa dipakai lewat browser.
+4. Setelah Pre Security selesai, lanjut ke path **Cyber Security 101** dari halaman daftar path.
+5. Kalau buntu, pakai petunjuk (hint) di task itu, lalu baca materi room-nya ulang.
+
+## Tutorial picoCTF (picoGym)
+1. Buka **picoGym** dan daftar akun gratis.
+2. Filter kategori **General Skills**, lalu urutkan dari poin terkecil.
+3. Baca soal dan klik **Hints** kalau perlu.
+4. Bentuk flag biasanya \`picoCTF{...}\`. Masukkan ke kolom jawaban.
+5. Setelah General Skills nyaman, coba **Cryptography**, **Forensics**, lalu **Web Exploitation**.
+
+## Jadwal latihan 8 minggu (contoh)
+1. **Minggu 1–2**: modul 1 sampai 4, TryHackMe Pre Security, Bandit level 0 sampai 5.
+2. **Minggu 3–4**: modul 5, sisa Pre Security, Bandit sampai level 10, picoGym General Skills.
+3. **Minggu 5–6**: modul 6, PortSwigger SQL injection, XSS, dan access control (level Apprentice), Juice Shop bintang 1 dan 2.
+4. **Minggu 7**: modul 7 dan 8, picoGym Cryptography dan Forensics, mulai TryHackMe Cyber Security 101.
+5. **Minggu 8**: Hack The Box Academy modul dasar, lalu tulis 3 write-up terbaikmu.
+
+## Latihan praktik
+1. Pilih satu soal yang sudah kamu selesaikan, lalu tulis write-up lengkapnya.
+2. Catat total jam latihan lewat timer pomodoro di aplikasi ini supaya terlihat di heatmap.
+3. Setiap selesai satu platform, buat 5 flashcard baru dari hal yang kamu pelajari.`,
+    kartu: [
+      ["Urutan belajar keamanan siber yang disarankan?", "Konsep dasar, Linux, jaringan, konsep Security+, keamanan web, lalu CTF."],
+      ["Tempat latihan perintah Linux berbentuk game?", "OverTheWire: Bandit."],
+      ["Apa itu CTF?", "Capture The Flag: latihan atau lomba memecahkan soal keamanan untuk mendapat teks rahasia (flag)."],
+      ["Kategori umum soal CTF?", "Web, kriptografi, forensik, reverse engineering, binary exploitation, OSINT."],
+      ["Sumber gratis untuk lab keamanan web?", "PortSwigger Web Security Academy."],
+      ["Apa itu write-up?", "Catatan langkah penyelesaian soal, konsep yang dipelajari, dan cara pencegahannya."],
+      ["Kenapa lab latihan sebaiknya di mesin virtual?", "Terisolasi dari sistem utama, dan bisa dikembalikan ke kondisi bersih lewat snapshot."],
+      ["Platform CTF gratis dari Carnegie Mellon untuk pelajar?", "picoCTF."]
+    ]
+  }
+  ]
 }
 ];
 
@@ -1311,7 +2041,7 @@ const ytHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){re
 function modPage(md,m){
  const list=mods(m.id).sort((a,b)=>(a.t||0)-(b.t||0)),i=list.findIndex(x=>x.id===md.id),pv=list[i-1],nx=list[i+1];
  const lab={belum:'Belum mulai',sedang:'Sedang dipelajari',selesai:'Sudah paham'}[md.st||'belum'];
- const vids=(md.vid||[]).filter(v=>/^https:\/\//.test(v.url));
+ const vids=(md.vid||[]).filter(v=>/^https:\/\//.test(v.url)),labs=(md.lab||[]).filter(v=>/^https:\/\//.test(v.url));
  return `<div class="crumb"><button type="button" data-back>Mata kuliah</button>›<button type="button" data-mk="${esc(m.id)}">${esc(m.nama)}</button>›<span>Modul ${i+1}</span></div>
  <div class="mp"><div class="sec" style="gap:20px">
   <div class="card sec">
@@ -1323,6 +2053,7 @@ function modPage(md,m){
   <div class="sec"><div class="sh"><h2>Video pembelajaran</h2><button type="button" class="sm" data-emd="${esc(md.id)}">Tambah video</button></div>
    ${vids.length?`<div class="vg">${vids.map(v=>`<a class="vc" href="${esc(v.url)}" target="_blank" rel="noopener"><div class="th"><svg viewBox="0 0 62 44"><rect width="62" height="44" rx="12" fill="#FB5607"/><path d="M25 13l17 9-17 9z" fill="#fff"/></svg></div><div><b>${esc(v.judul||'Video '+ytHost(v.url))}</b><small>Tonton di ${esc(ytHost(v.url))}</small></div></a>`).join('')}</div>`:'<p class="mut">Belum ada video. Tambahkan link YouTube yang menjelaskan materi ini.</p>'}
   </div>
+  ${labs.length?`<div class="sec"><div class="sh"><h2>Tempat praktik</h2></div><p class="mut" style="margin:0">Lab legal yang memang disediakan untuk latihan. Tutorialnya ada di bagian Latihan praktik di atas. Uji hanya di tempat seperti ini, jangan di sistem orang lain.</p><div class="lg">${labs.map(l=>`<a class="lc" href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.judul)}</b>${l.ket?`<small>${esc(l.ket)}</small>`:''}<span>${esc(ytHost(l.url))} ›</span></a>`).join('')}</div></div>`:''}
   <div class="row" style="justify-content:space-between">${pv?`<button type="button" data-omd="${esc(pv.id)}">‹ ${esc(pv.judul)}</button>`:'<span></span>'}${md.st!=='selesai'?`<button type="button" class="pri" data-paham="${esc(md.id)}">Tandai sudah paham</button>`:''}${nx?`<button type="button" data-omd="${esc(nx.id)}">${esc(nx.judul)} ›</button>`:''}</div>
  </div>
  <div class="card toc"><b style="padding:0 10px 6px">Daftar modul</b>${list.map((x,j)=>`<button type="button" data-omd="${esc(x.id)}" class="${x.id===md.id?'on':''}"><span class="dot ${x.st==='selesai'?'c-ungu':x.st==='sedang'?'c-oranye':''}" style="${x.st&&x.st!=='belum'?'':'background:var(--h0)'}"></span>${j+1}. ${esc(x.judul)}</button>`).join('')}</div>
@@ -1349,7 +2080,8 @@ function impor(pid){
  const mid='p-'+p.id,old=S.matkul[mid];
  set('matkul',{...(old||{}),id:mid,nama:p.nama,kode:p.kode,sks:p.sks,dosen:p.dosen,warna:old?.warna||p.warna,t:old?.t||Date.now()});
  p.modul.forEach((m,i)=>{const id=mid+'-'+m.id,o=S.modul[id];
-  set('modul',{vid:[],url:'',st:'belum',...(o||{}),id,mk:mid,judul:m.judul,ring:m.ring,isi:m.isi,t:i,u:o?.u||Date.now()-i});
+  const ov=(o?.vid||[]).filter(v=>!(m.vid||[]).some(x=>x[1]===v.url));
+  set('modul',{st:'belum',...(o||{}),id,mk:mid,judul:m.judul,ring:m.ring,isi:m.isi,url:m.url||o?.url||'',vid:[...(m.vid||[]).map(([judul,url])=>({judul,url})),...ov],lab:(m.lab||[]).map(([judul,url,ket])=>({judul,url,ket})),t:i,u:o?.u||Date.now()-i});
   m.kartu.forEach(([q,a],j)=>{const kid=id+'-k'+j,k=S.kartu[kid];set('kartu',{box:0,due:ymd(new Date()),...(k||{}),id:kid,mk:mid,q,a})})});
  lsSave();render();
  if(db)w.forEach(([c,o])=>db.doc(base+c+'/'+o.id).set(o).catch(fail));
