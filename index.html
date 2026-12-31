@@ -321,7 +321,7 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
   <b id="pname">Mahasiswa</b>
   <span class="mut" id="pjur">Atur nama dan jurusanmu</span>
   <div class="pstat" id="pst"></div>
-  <button type="button" class="pri sm" id="editP">Profil</button>
+  <div class="row" style="justify-content:center;gap:8px"><button type="button" class="pri sm" id="editP">Profil</button><button type="button" class="ghost sm" id="bkB">Ekspor / Impor</button></div>
  </div>
  <div class="cal">
   <div class="calh"><button type="button" id="cp" aria-label="Bulan sebelumnya">‹</button><span id="cm"></span><button type="button" id="cn" aria-label="Bulan berikutnya">›</button></div>
@@ -377,6 +377,20 @@ tbody tr{transition:transform .15s}tbody tr:hover{transform:translateX(3px)}
  <label>Nama panggilan<input id="prNama" placeholder="Nama kamu"></label>
  <label>Jurusan dan semester<input id="prJur" placeholder="Teknik Informatika, semester 2"></label>
  <div class="row" style="justify-content:flex-end"><button type="button" class="ghost" data-close>Batal</button><button class="pri">Simpan</button></div>
+</form></dialog>
+
+<dialog id="dBk"><form method="dialog">
+ <h2>Ekspor dan impor progres</h2>
+ <p class="mut">Progres disimpan per browser. Pakai ini untuk memindahkan materi, status modul, jadwal kartu, tugas, dan jam belajar ke browser atau perangkat lain.</p>
+ <b>1. Ekspor</b>
+ <p class="mut">Unduh semua progresmu sebagai satu file <code>.json</code>. Simpan di Google Drive atau kirim ke HP-mu.</p>
+ <button type="button" class="pri sm" id="exB">Ekspor progres</button>
+ <b style="margin-top:8px">2. Impor</b>
+ <p class="mut">Di perangkat tujuan, pilih file tadi. Data dengan ID yang sama diganti dengan versi dari file, data lain tetap aman.</p>
+ <button type="button" class="ghost sm" id="imB" style="border:1px solid var(--puT);color:var(--puT)">Pilih file progres</button>
+ <input type="file" id="imF" accept=".json,application/json" hidden>
+ <p id="imInfo" class="mut" hidden></p>
+ <div class="row" style="justify-content:flex-end"><button type="button" class="ghost" data-close>Tutup</button><button type="button" class="pri" id="imOk" hidden>Ya, impor</button></div>
 </form></dialog>
 
 <div class="toast" id="toast" role="status"></div>
@@ -2219,6 +2233,27 @@ $('fMd').onsubmit=e=>{e.preventDefault();const o=clone(editId?S.modul[editId]:{i
 $('fKt').onsubmit=e=>{e.preventDefault();put('kartu',{id:uid(),mk:$('ktMk').value,q:$('ktQ').value.trim(),a:$('ktA').value.trim(),box:0,due:ymd(new Date())});$('ktQ').value='';$('ktA').value='';$('ktQ').focus();toast('Kartu ditambahkan. Tambah lagi atau tutup.')};
 $('fTg').onsubmit=e=>{e.preventDefault();put('tugas',{id:uid(),mk:$('tgMk').value,judul:$('tgJudul').value.trim(),tgl:$('tgTgl').value,jenis:$('tgJenis').value,done:false});$('dTg').close();toast('Tugas disimpan')};
 $('fPr').onsubmit=e=>{e.preventDefault();put('profil',{id:'me',nama:$('prNama').value.trim(),jur:$('prJur').value.trim()});$('dPr').close()};
+$('bkB').onclick=()=>{imPend=null;$('imInfo').hidden=true;$('imOk').hidden=true;$('dBk').showModal()};
+let dlP=null;if(window.claude?.use)dlP=window.claude.use('downloads').catch(()=>null);
+$('exB').onclick=async()=>{const txt=JSON.stringify({app:'ruang-belajar',versi:1,dibuat:new Date().toISOString(),data:S});
+ const filename='progres-ruang-belajar-'+new Date().toISOString().slice(0,10)+'.json';
+ const dl=dlP&&await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),1500))]);
+ if(dl){try{await dl.save({filename,data:txt});toast('File progres disimpan')}catch(e){toast('Ekspor dibatalkan atau gagal')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));
+ a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('File progres diunduh')};
+let imPend=null;
+$('imB').onclick=()=>$('imF').click();
+$('imF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text()),d=j&&j.data||j;if(!d||!COLS.some(c=>d[c]&&typeof d[c]==='object'))throw 0;
+  const w=[];COLS.forEach(c=>Object.values(d[c]||{}).forEach(o=>{if(o&&typeof o==='object'&&typeof o.id==='string')w.push([c,o])}));
+  if(!w.length)throw 0;imPend=w;
+  const n=c=>w.filter(x=>x[0]===c).length;
+  $('imInfo').textContent=`File ${f.name}${j.dibuat?' (dibuat '+new Date(j.dibuat).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+')':''}: ${n('matkul')} materi, ${n('modul')} modul, ${n('kartu')} kartu, ${n('tugas')} tugas, ${n('sesi')} sesi belajar. Lanjut impor?`;
+  $('imInfo').hidden=false;$('imOk').hidden=false}
+ catch(er){imPend=null;$('imOk').hidden=true;$('imInfo').hidden=false;$('imInfo').textContent='File tidak bisa dibaca. Pilih file hasil tombol Ekspor progres.'}};
+$('imOk').onclick=()=>{const w=imPend;if(!w)return;imPend=null;w.forEach(([c,o])=>S[c][o.id]=o);lsSave();render();
+ if(db)w.forEach(([c,o])=>db.doc(base+c+'/'+o.id).set(o).catch(fail));$('dBk').close();toast(w.length+' data berhasil diimpor')};
 $('editP').onclick=()=>{const p=S.profil.me||{};$('prNama').value=p.nama||'';$('prJur').value=p.jur||'';$('dPr').showModal()};
 $('addMk1').onclick=()=>openMk();$('addMd0').onclick=()=>openMd();$('addTg1').onclick=$('addTg2').onclick=()=>openTg();
 $('cp').onclick=()=>{cal.m--;if(cal.m<0){cal.m=11;cal.y--}drawCal()};
